@@ -1,12 +1,13 @@
 <?php
 
 /**
+ *
  * This file is part of the "Participants" Extension for TYPO3 CMS.
  *
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 
@@ -18,18 +19,10 @@ return [
         'label_alt_force' => true, 
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
-        'versioningWS' => true,
         'languageField' => 'sys_language_uid',
         'transOrigPointerField' => 'l10n_parent',
         'transOrigDiffSourceField' => 'l10n_diffsource',
         'delete' => 'deleted',
-        'enablecolumns' => [
-            'user' => 'user',
-            'from' => 'from',
-            'until' => 'until',
-            'reason' => 'reason'
-        ],
-        'searchFields' => '',
         'iconfile' => 'EXT:participants/Resources/Public/Icons/tx_participants_domain_model_timeout.gif'
     ],
     'types' => [
@@ -73,7 +66,6 @@ return [
             'config' => [
                 'readOnly' => true, 
                 'type' => 'input',
-                'dbType' => 'reason',
                 'max' => 255
             ]
         ],

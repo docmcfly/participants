@@ -1,550 +1,482 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<xliff version="1.0">
-	<file source-language="en" datatype="plaintext" original="messages" date="2020-03-07T20:32:59Z" product-name="participants">
-		<header />
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+	<file target-language="de" source-language="en" datatype="plaintext" original="EXT:participants/Resources/Private/Language/locallang.xlf" product-name="participants">
+		<header/>
 		<body>
-
-			<!-- personal duty roster -->
 			<trans-unit id="personalDutyRoster.list.present">
 				<source>Present</source>
-				<target state="tanslated">Anwesenheit</target>
+				<target state="translated">Anwesenheit</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.date">
 				<source>Date</source>
-				<target state="tanslated">Datum</target>
+				<target state="translated">Datum</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.event">
 				<source>Event</source>
-				<target state="tanslated">Veranstaltung</target>
+				<target state="translated">Veranstaltung</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.targetGroups">
 				<source>Target groups</source>
-				<target state="tanslated">Zielgruppen</target>
+				<target state="translated">Zielgruppen</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.for">
 				<source>For</source>
-				<target state="tanslated">Für</target>
-			</trans-unit>
-			<trans-unit id="personalDutyRoster.list.presentOverview">
-				<source>Present overview</source>
-				<target state="tanslated">Überblick</target>
-			</trans-unit>
-			<trans-unit id="personalDutyRoster.list.allMembers">
-				<source>All members</source>
-				<target state="tanslated">Alle Feuerwehrmitglieder</target>
+				<target state="translated">Für</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.members">
 				<source>Members</source>
-				<target state="tanslated">Teilnehmer*innen</target>
+				<target state="translated">Teilnehmer*innen</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.dropouts">
 				<source>Dropouts</source>
-				<target state="tanslated">Absagen</target>
+				<target state="translated">Absagen</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.undecideds">
 				<source>No feedback</source>
-				<target state="tanslated">Keine Rückmeldung</target>
+				<target state="translated">Keine Rückmeldung</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.listOfMembers">
 				<source>List of Members ...</source>
-				<target state="tanslated">Liste der Teilnehmer*innen...</target>
+				<target state="translated">Liste der Teilnehmer*innen...</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.members.nobody">
-				<source>None members</source>
-				<target state="tanslated">Keine Teilnehmer*in</target>
+				<source>No members</source>
+				<target state="translated">Keine Teilnehmer*in</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.members.currentlyOffDuty">
-				<source>( &#128683; Currently off duty )</source>
-				<target state="tanslated">( &#128683; Derzeit außer Dienst )</target>
+				<source>( 🚫 Currently off duty )</source>
+				<target state="translated">( 🚫 Derzeit außer Dienst )</target>
 			</trans-unit>
-
 			<trans-unit id="personalDutyRoster.list.scheduled">
 				<source>Scheduled.</source>
-				<target state="tanslated">Eingeplant</target>
+				<target state="translated">Eingeplant</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.notScheduled">
 				<source>Not scheduled.</source>
-				<target state="tanslated">Nicht eingeplant</target>
+				<target state="translated">Nicht eingeplant</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.externalPlanning">
 				<source>External planning</source>
-				<target state="tanslated">Externe Planung</target>
+				<target state="translated">Externe Planung</target>
 			</trans-unit>
-
+			<trans-unit id="personalDutyRoster.list.externalPlanning.vote">
+				<source>Vote</source>
+				<target state="translated">Abstimmen</target>
+			</trans-unit>
+			<trans-unit id="personalDutyRoster.list.externalPlanning.page">
+				<source>External page:</source>
+				<target state="translated">Externe Seite:</target>
+			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.unknown">
 				<source>Not yet set.</source>
-				<target state="tanslated">Noch nicht festgelegt.</target>
+				<target state="translated">Noch nicht festgelegt.</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.unknownSymbol">
 				<source>❓</source>
-				<target state="tanslated">❓</target>
+				<target state="translated">❓</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.in">
 				<source>I am involved</source>
-				<target state="tanslated">Bin dabei</target>
+				<target state="translated">Bin dabei</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.inSymbol">
 				<source>✓</source>
-				<target state="tanslated">✓</target>
+				<target state="translated">✓</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.absent">
-				<source>I am absend</source>
-				<target state="tanslated">Bin abwesend</target>
+				<source>I am absent</source>
+				<target state="translated">Bin abwesend</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.absentSymbol">
 				<source>∅</source>
-				<target state="tanslated">∅</target>
+				<target state="translated">∅</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.noneCommitmentsFound">
 				<source>There are no event planning entries for which you can accept or cancel.</source>
-				<target state="tanslated">Es existieren keine Veranstaltungsplanungseinträge für die Sie zusagen oder absagen können.</target>
+				<target state="translated">Es existieren keine Veranstaltungsplanungseinträge für die Sie zusagen oder absagen können.</target>
 			</trans-unit>
-
 			<trans-unit id="personalDutyRoster.list.download.visibleCalendarEntries.symbols">
 				<source>📅 🔎</source>
-				<target state="tanslated">📅 🔎</target>
+				<target state="translated">📅 🔎</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.download.visibleCalendarEntries">
 				<source>Download visible calendar entries.</source>
-				<target state="tanslated">Alle sichtbaren Kalendereinträge herunterladen.</target>
+				<target state="translated">Alle sichtbaren Kalendereinträge herunterladen.</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.download.visiblePromisedCalendarEntries.symbols">
 				<source>📅 🔎 ✔️</source>
-				<target state="tanslated">📅 🔎 ✔️</target>
+				<target state="translated">📅 🔎 ✔️</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.download.visiblePromisedCalendarEntries">
-				<source>Download visible calendar entries.</source>
-				<target state="tanslated">Sichtbare zugestimmte Kalendereinträge herunterladen.</target>
+				<source>Download visible promised calendar entries.</source>
+				<target state="translated">Sichtbare zugesagte Kalendereinträge herunterladen.</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.download.promisedCalendarEntries.symbols">
 				<source>📅 ✔️</source>
-				<target state="tanslated">📅 ✔️</target>
+				<target state="translated">📅 ✔️</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.download.promisedCalendarEntries">
 				<source>Download all promised calendar entries.</source>
-				<target state="tanslated">Alle zugestimmte Kalendereinträge herunterladen.</target>
+				<target state="translated">Alle zugesagten Kalendereinträge herunterladen.</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.download.showOnlyScheduledEvents">
-				<source>Show only scheduled events</source>
-				<target state="tanslated">Zeige nur eingeplante Termine</target>
+				<source>Show only scheduled appointments</source>
+				<target state="translated">Zeige nur eingeplante Termine</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.download.calendarEntriesTitle">
 				<source>Download calendar entries in CalDAV format:</source>
-				<target state="tanslated">Kalendereinträge im CalDAV-Format herunterladen:</target>
+				<target state="translated">Kalendereinträge im CalDAV-Format herunterladen:</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.download.calendarEntriesFileHelp">
 				<source>This download contains an ICS file. This file contains the calendar entries in CalDAV format. Many calendars can import this file format.</source>
-				<target state="tanslated">Dieser Download enhält eine ICS-Datei. Diese Datei enhält die Kalendereinträge im CalDAV-Format. Viele Kalender können dieses Datei-Format importieren.</target>
+				<target state="translated">Dieser Download enthält eine ICS-Datei. Diese Datei enthält die Kalendereinträge im CalDAV-Format. Viele Kalender können dieses Dateiformat importieren.</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.download.calendarEntryTitle">
 				<source>Download calendar entries in CalDAV format:</source>
-				<target state="tanslated">Kalendereinträge im CalDAV-Format herunterladen:</target>
+				<target state="translated">Kalendereinträge im CalDAV-Format herunterladen:</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.download.calendarEntry.symbol">
 				<source>🗓️</source>
-				<target state="tanslated">🗓️</target>
-			</trans-unit>
-			<trans-unit id="personalDutyRoster.list.download.calendarEntryFileHelp">
-				<source>This download contains an ICS file. This file contains the calendar entries in CalDAV format. Many calendars can import this file format.</source>
-				<target state="tanslated">Dieser Download enhält eine ICS-Datei. Diese Datei enhält die Kalendereinträge im CalDAV-Format. Viele Kalender können dieses Datei-Format importieren.</target>
+				<target state="translated">🗓️</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.event.canceled">
 				<source>⛔ Canceled</source>
-				<target>⛔ Abgesagt</target>
+				<target state="translated">⛔ Abgesagt</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.filterSettings.title">
 				<source>Filter settings</source>
-				<target state="tanslated">Filter-Einstellungen</target>
+				<target state="translated">Filter-Einstellungen</target>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.filterSettings.submit">
 				<source>Accept</source>
-				<target state="tanslated">Übernehmen</target>
+				<target state="translated">Übernehmen</target>
 			</trans-unit>
-
-			
-
-			<!--  Task personal duty roster planning -->
 			<trans-unit id="task.personalDutyRosterPlanning.title">
 				<source>Planning of the personal duty rosters</source>
-				<target state="tanslated">Planungen der persönlichen Dienstpläne</target>
+				<target state="translated">Planungen der persönlichen Dienstpläne</target>
 			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.description">
 				<source>Updates and creates planning commitments for the personal duty rosters</source>
-				<target state="tanslated">Aktuallisiert und fügte neue Planungszuagen für die persönliche Dienstpläne</target>
+				<target state="translated">Aktualisiert und erstellt Planungszusagen für die persönlichen Dienstpläne</target>
 			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.dutyRosterStorageUids">
 				<source>Storage / page uids of the duty rosters (contains the events)</source>
-				<target state="tanslated">Seiten-UIDs des Dienstplanes (Enthält die Events):</target>
+				<target state="translated">Seiten-UIDs des Dienstplanes (Enthält die Events):</target>
 			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.planningStorageUid">
 				<source>Storage / page uids for the commitments:</source>
-				<target state="tanslated">Seiten-UIDs der Plannungszusagen:</target>
+				<target state="translated">Seiten-UIDs der Planungszusagen:</target>
 			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.feUserStorageUids">
 				<source>Storage / page uids of the frontend users:</source>
-				<target state="tanslated">Seiten-UIDs der Webseiten-Benutzer:</target>
+				<target state="translated">Seiten-UIDs der Webseiten-Benutzer:</target>
 			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.feUsergroupStorageUids">
 				<source>Storage / page uids of the frontend user groups:</source>
-				<target state="tanslated">Seiten-UIDs der Webseiten-Benutzergruppen:</target>
+				<target state="translated">Seiten-UIDs der Webseiten-Benutzergruppen:</target>
 			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.specifiedUserUids">
 				<source>Limit calculation to the following website users (optional, comma separated list):</source>
-				<target state="tanslated">Berechnung beschränken auf die folgenden Webseitenbenutzer (optional, kommaseparierte Liste):</target>
+				<target state="translated">Berechnung beschränken auf die folgenden Webseitenbenutzer (optional, kommaseparierte Liste):</target>
 			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.resetUsers">
 				<source>Resets the user commitments:</source>
-				<target state="tanslated">Zurücksetzen der Nutzereinstellungen für die Webseitenbenutzer:</target>
-			</trans-unit> 
+				<target state="translated">Zurücksetzen der Nutzereinstellungen für die Webseitenbenutzer:</target>
+			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.enableReminder">
 				<source>Enables the reminder for the next event:</source>
-				<target state="tanslated">Schaltet den Erinnungsmechanismus für das nächste Event ein:</target>
-			</trans-unit> 
+				<target state="translated">Schaltet den Erinnerungsmechanismus für das nächste Event ein:</target>
+			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.personalDutyRosterPageUid">
 				<source>Target page (uid) of the link to the personal duty roster</source>
-				<target>Zielseite (uid) des Links zum persönlichen Dienstplan</target>
-			</trans-unit> 
+				<target state="translated">Zielseite (uid) des Links zum persönlichen Dienstplan</target>
+			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.siteIdentifier">
 				<source>Site identifier</source>
-				<target state="tanslated">Site Identifier (Eindeutige Kennung)</target>
+				<target state="translated">Site Identifier (Eindeutige Kennung)</target>
 			</trans-unit>
-
-			<trans-unit id="task.personalDutyRosterPlanning.error.invalidPage.dutyRosterStorageUids">
-				<source>Duty roster page id is not valid. (Not a number or not a valid page: %1)</source>
-				<target state="tanslated">Seiten-UIDs des Dienstplanes ist ungültig. (Keine Nummer oder keine gültige Seite: %1)</target>
-			</trans-unit>
-			<trans-unit id="task.personalDutyRosterPlanning.error.invalidPage.planningStorageUid">
-				<source>Plannung page id is not valid. (is not a number or not a valid page: %1)</source>
-				<target state="tanslated">Seiten-UID für Planungszusagen ist ungültig. (Keine Nummer oder keine gültige Seite: %1)</target>
-			</trans-unit>
-			<trans-unit id="task.personalDutyRosterPlanning.error.invalidPage.feUserStorageUids">
-				<source>Front end user page id is not valid. (Not a number or not a valid page: %1)</source>
-				<target state="tanslated">Seiten-UID der Webseitennutzer ist ungültig. (Keine Nummer oder keine gültige Seite: %1)</target>
-			</trans-unit>
-			<trans-unit id="task.personalDutyRosterPlanning.error.invalidPage.feUsergroupStorageUids">
-				<source>Front end user group page id is not valid. (Not a number or not a valid page: %1)</source>
-				<target state="tanslated">Seiten-UID der Webseitennutzergruppen ist ungültig. (Keine Nummer oder keine gültige Seite: %1)</target>
-			</trans-unit>
-			<trans-unit id="task.personalDutyRosterPlanning.error.invalidUser.specifiedUserUids">
-				<source>Specified user uids are not valid. (Not a number or not a valid page: %1)</source>
-				<target state="tanslated">Die UIDs der Nutzereinschränkung ist ungültig: %1.</target>
-			</trans-unit>
-			<trans-unit id="task.personalDutyRosterPlanning.error.invalidPage.personalDutyRosterPageUid">
-				<source>The specified target page uid is not a valid page.</source>
-				<target>Seiten UI der angegebene Zielseite ist keine gültige Seite.</target>
-			</trans-unit>
-			<trans-unit id="task.personalDutyRosterPlanning.error.siteNotFound.siteIdentifier">
-				<source>Site with specified identifier not found.</source>
-				<target state="tanslated">Site mit dem angebebenen identifier wurde nicht gefunden.</target>
-			</trans-unit>
-
-			
-			
 			<trans-unit id="task.personalDutyRosterPlanning.updateMail.senderName">
 				<source>Personal duty roster planner</source>
-				<target state="tanslated">Persönlicher Dienstplaner</target>
+				<target state="translated">Persönlicher Dienstplaner</target>
 			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.updateMail.subject">
 				<source>Your personal duty roster is changed</source>
-				<target state="tanslated">Der persönliche Dienstplan wurde verändert.</target>
+				<target state="translated">Der persönliche Dienstplan wurde verändert.</target>
 			</trans-unit>
-
 			<trans-unit id="task.personalDutyRosterPlanning.updateMail.salutation">
 				<source>Hello %s,</source>
-				<target state="tanslated">Hallo %s,</target>
+				<target state="translated">Hallo %s,</target>
 			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.updateMail.teaser">
 				<source>Your list of own events is updated: </source>
-				<target state="tanslated">Dein persönlicher Dienstplan wurde aktualisert: Termine wurden hinzugefügt, abgesagt oder die Planung wurde so geändert, dass es Dich betrifft.</target>
+				<target state="translated">Dein persönlicher Dienstplan wurde aktualisiert: Termine wurden hinzugefügt, abgesagt oder die Planung wurde so geändert, dass es Dich betrifft.</target>
 			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.updateMail.titleInserts">
 				<source>New events:</source>
-				<target state="tanslated">Neu hinzugefügte Veranstaltungen:</target>
+				<target state="translated">Neu hinzugefügte Veranstaltungen:</target>
 			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.updateMail.titleUpdates">
 				<source>Updated events: </source>
-				<target state="tanslated">Bei den folgenden Terminen hat sich die Planung geändert:</target>
+				<target state="translated">Bei den folgenden Terminen hat sich die Planung geändert:</target>
 			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.updateMail.titleCanceled">
 				<source>Canceled events: </source>
-				<target state="tanslated">Folgenden Termine wurden abgesagt:</target>
+				<target state="translated">Folgende Termine wurden abgesagt:</target>
 			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.updateMail.personalDutyRosterPage">
 				<source>You can see more in your personal duty roster... </source>
-				<target state="tanslated">Mehr siehst Du in deinem persönlichen Dienstplan...</target>
+				<target state="translated">Mehr siehst Du in deinem persönlichen Dienstplan...</target>
 			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.updateMail.footer">
 				<source>Check all listed events and update your commitments, please.</source>
-				<target state="tanslated">Bitte überprüfe alle aufgelisteten Veranstaltungen und aktualisiere Deine Zusagen.</target>
+				<target state="translated">Bitte überprüfe alle aufgelisteten Veranstaltungen und aktualisiere Deine Zusagen.</target>
 			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.updateMail.regards">
-				<source>Your adminstration</source>
-				<target state="tanslated">Mit freundlichem Gruß
+				<source>Your administration</source>
+				<target state="translated">Mit freundlichem Gruß
 Dein Webserviceteam
 				</target>
 			</trans-unit>
-
 			<trans-unit id="task.personalDutyRosterPlanning.reminderMail.senderName">
 				<source>Personal duty roster planner</source>
-				<target state="tanslated">Persönlicher Dienstplaner</target>
+				<target state="translated">Persönlicher Dienstplaner</target>
 			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.reminderMail.subject">
-				<source>Do you have one or more events tomorrow</source>
-				<target state="tanslated">Du hast morgen eine oder mehrere Veranstaltungen</target>
+				<source>Do you have one or more Events tomorrow</source>
+				<target state="translated">Du hast morgen eine oder mehrere Veranstaltungen</target>
 			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.reminderMail.salutation">
 				<source>Hello %s,</source>
-				<target state="tanslated">Hallo %s,</target>
+				<target state="translated">Hallo %s,</target>
 			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.reminderMail.teaser">
 				<source>Do you have one or more Events tomorrow: </source>
-				<target state="tanslated">Du hast morgen eine oder mehrere Veranstaltungen:</target>
+				<target state="translated">Du hast morgen eine oder mehrere Veranstaltungen:</target>
 			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.reminderMail.personalDutyRosterPage">
 				<source>You can see more in your personal duty roster... </source>
-				<target state="tanslated">Mehr siehst Du in deinem persönlichen Dienstplan...</target>
+				<target state="translated">Mehr siehst Du in deinem persönlichen Dienstplan...</target>
 			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.reminderMail.regards">
-				<source>Your adminstration</source>
-				<target state="tanslated">Mit freundlichem Gruß
+				<source>Your administration</source>
+				<target state="translated">Mit freundlichem Gruß
 Dein Webserviceteam
 				</target>
 			</trans-unit>
-
-
-			<!-- Timneout management -->
-
 			<trans-unit id="timeOutManagement.deleteTimeOut">
 				<source>Delete</source>
-				<target state="tanslated">Löschen</target>
+				<target state="translated">Löschen</target>
 			</trans-unit>
-
 			<trans-unit id="timeOutManagement.list.title">
 				<source>Time out management</source>
-				<target state="tanslated">Auszeitenverwaltung</target>
+				<target state="translated">Auszeitenverwaltung</target>
 			</trans-unit>
-
-			<!-- add time list -->
 			<trans-unit id="timeOutManagement.list.from">
 				<source>From</source>
-				<target state="tanslated">Von</target>
+				<target state="translated">Von</target>
 			</trans-unit>
 			<trans-unit id="timeOutManagement.list.until">
 				<source>Until</source>
-				<target state="tanslated">Bis</target>
+				<target state="translated">Bis</target>
 			</trans-unit>
 			<trans-unit id="timeOutManagement.list.reason">
 				<source>Reason</source>
-				<target state="tanslated">Grund</target>
+				<target state="translated">Grund</target>
 			</trans-unit>
-
-
-			<!-- add time out form -->
 			<trans-unit id="timeOutManagement.addTimeOut.title">
 				<source>Add a new time out</source>
-				<target state="tanslated">Neue Auszeit hinzufügen</target>
+				<target state="translated">Neue Auszeit hinzufügen</target>
 			</trans-unit>
 			<trans-unit id="timeOutManagement.addTimeOut.from">
 				<source>From</source>
-				<target state="tanslated">Von</target>
+				<target state="translated">Von</target>
 			</trans-unit>
 			<trans-unit id="timeOutManagement.addTimeOut.until">
 				<source>Until</source>
-				<target state="tanslated">Bis</target>
+				<target state="translated">Bis</target>
 			</trans-unit>
 			<trans-unit id="timeOutManagement.addTimeOut.updateCommitments">
-				<source>Updtes the comitments</source>
-				<target state="tanslated">Persönlicher Dienstplan wird aktualisiert: Alle Veranstaltungen in dem Zeitraum werden auf "Bin abwesend" gesetzt.</target>
+				<source>Update the commitments</source>
+				<target state="translated">Persönlicher Dienstplan wird aktualisiert: Alle Veranstaltungen in dem Zeitraum werden auf "Bin abwesend" gesetzt.</target>
 			</trans-unit>
 			<trans-unit id="timeOutManagement.addTimeOut.reason">
 				<source>Reason</source>
-				<target state="tanslated">Grund</target>
+				<target state="translated">Grund</target>
 			</trans-unit>
 			<trans-unit id="timeOutManagement.addTimeOut.submit">
 				<source>Add</source>
-				<target state="tanslated">Hinzufügen</target>
+				<target state="translated">Hinzufügen</target>
 			</trans-unit>
-
-
 			<trans-unit id="timeOutManagement.addTimeOut.info.savedSuccessful">
-				<source>Successful saved</source>
-				<target state="tanslated">Erfolgreich gespeichert</target>
+				<source>Successfully saved</source>
+				<target state="translated">Erfolgreich gespeichert</target>
 			</trans-unit>
 			<trans-unit id="timeOutManagement.addTimeOut.info.deletedSuccessful">
-				<source>Successful deleted</source>
-				<target state="tanslated">Erfolgreich gelöscht</target>
+				<source>Successfully deleted</source>
+				<target state="translated">Erfolgreich gelöscht</target>
 			</trans-unit>
-
-
-			<!-- add time out form :: errors -->
 			<trans-unit id="timeOutManagement.addTimeOut.error.notLoggedIn">
 				<source>You are not logged in.</source>
-				<target state="tanslated">Sie sind nicht eingeloggt.</target>
+				<target state="translated">Sie sind nicht eingeloggt.</target>
 			</trans-unit>
 			<trans-unit id="timeOutManagement.addTimeOut.error.mysteryError">
 				<source>It is an unknown error.</source>
-				<target state="tanslated">Unbekannter Fehler.</target>
+				<target state="translated">Unbekannter Fehler.</target>
 			</trans-unit>
 			<trans-unit id="timeOutManagement.addTimeOut.error.invalidFrom">
 				<source>The start timestamp is invalid.</source>
-				<target state="tanslated">Der Startzeitpunkt ist ungültig.</target>
+				<target state="translated">Der Startzeitpunkt ist ungültig.</target>
 			</trans-unit>
 			<trans-unit id="timeOutManagement.addTimeOut.error.invalidUntil">
 				<source>The end timestamp is invalid.</source>
-				<target state="tanslated">Der Endzeitpunkt ist ungültig.</target>
+				<target state="translated">Der Endzeitpunkt ist ungültig.</target>
 			</trans-unit>
 			<trans-unit id="timeOutManagement.addTimeOut.error.untilBeforeFrom">
 				<source>The end timestamp is before the start timestamp.</source>
-				<target state="tanslated">Der Endzeitpunkt ist vor dem Startzeitpunkt.</target>
+				<target state="translated">Der Endzeitpunkt ist vor dem Startzeitpunkt.</target>
 			</trans-unit>
-
 			<trans-unit id="taskForceOverview.show.localFireChief">
 				<source>Local fire chief</source>
-				<target>Ortsbrandmeister</target>
+				<target state="translated">Ortsbrandmeister</target>
 			</trans-unit>
 			<trans-unit id="taskForceOverview.show.deputyLocalFireChief">
 				<source>Deputy local fire chief</source>
-				<target>Stellvertr. Ortsbrandmeister</target>
+				<target state="translated">Stellvertr. Ortsbrandmeister</target>
 			</trans-unit>
 			<trans-unit id="taskForceOverview.show.fireDepartmentGroupLeaders">
 				<source>Fire department group leaders</source>
-				<target>Gruppenführer</target>
+				<target state="translated">Gruppenführer</target>
 			</trans-unit>
 			<trans-unit id="taskForceOverview.show.fireDepartmentGroup1">
 				<source>Fire department group 1</source>
-				<target>Dienstgruppe 1</target>
+				<target state="translated">Dienstgruppe 1</target>
 			</trans-unit>
 			<trans-unit id="taskForceOverview.show.fireDepartmentGroup2">
 				<source>Fire department group 2</source>
-				<target>Dienstgruppe 2</target>
+				<target state="translated">Dienstgruppe 2</target>
 			</trans-unit>
 			<trans-unit id="taskForceOverview.show.withoutDigitalSignalingUnit">
 				<source>Without digital signal unit</source>
-				<target>Im Ort</target>
+				<target state="translated">Im Ort</target>
 			</trans-unit>
-
 			<trans-unit id="taskForceOverview.show.currentFireDepartmentGroup">
 				<source>(Active fire department group)</source>
-				<target>(Aktive Dienstgruppe)</target>
+				<target state="translated">(Aktive Dienstgruppe)</target>
 			</trans-unit>
-
-
 			<trans-unit id="taskForceOverview.show.userCard.until">
 				<source>Until including</source>
-				<target>Bis einschließlich</target>
+				<target state="translated">Bis einschließlich</target>
 			</trans-unit>
-			
 			<trans-unit id="taskForceOverview.error.notLoggedIn">
 				<source>You are not logged in.</source>
-				<target>Sie sind nicht eingeloggt.</target>
+				<target state="translated">Sie sind nicht eingeloggt.</target>
 			</trans-unit>
-
 			<trans-unit id="commitmentSettings.title">
-				<source>Setting of your personal duty roster</source>
-				<target>Einstellung - Persönlicher Dienstplan</target>
+				<source>Settings of your personal duty roster</source>
+				<target state="translated">Einstellung - Persönlicher Dienstplan</target>
 			</trans-unit>
 			<trans-unit id="commitmentSettings.form.applyPlanningData">
-				<source>Checked: active logout 
-				Not checked: active logon</source>
-				<target>Haken gesetzt: Aktives AB-melden
+				<source>Checked: active logout
+					Not checked: active logon
+				</source>
+				<target state="translated">Haken gesetzt: Aktives AB-melden
 				 Haken nicht gesetzt: Aktives AN-melden</target>
 			</trans-unit>
 			<trans-unit id="commitmentSettings.form.applyPlanningData.hint">
 				<source>Apply the planning data in your personal duty roster if an event is added.</source>
-				<target>Wenn der Haken gesetzt und ein neuer Termin zum persönlichen Dienstplan hinzugefügt wird, wird automatisch die Plannungseinstellung für die persönliche Zusage übernommen. Wurde hingegen der Haken nicht gesetzt, dann stehen alle neuen Termine unabhängig von der Planung immer auf "Bin abwesend".  </target>
+				<target state="translated">Wenn der Haken gesetzt und ein neuer Termin zum persönlichen Dienstplan hinzugefügt wird, wird automatisch die Planungseinstellung für die persönliche Zusage übernommen. Wurde hingegen der Haken nicht gesetzt, dann stehen alle neuen Termine unabhängig von der Planung immer auf "Bin abwesend".  </target>
 			</trans-unit>
 			<trans-unit id="commitmentSettings.form.infoMailWhenPersonalDutyRosterChanged">
-				<source>Sends an email if the personal duty roster is changed.</source>
-				<target>Sendet eine Benachtigungs-E-Mail, wenn der persönliche Dienstplan verändert wurde.</target>
+				<source>Sends an email if your personal duty roster is changed.</source>
+				<target state="translated">Sendet eine Benachrichtigungs-E-Mail, wenn der persönliche Dienstplan verändert wurde.</target>
 			</trans-unit>
 			<trans-unit id="commitmentSettings.form.infoMailWhenPersonalDutyRosterChanged.hint">
 				<source>Info mail contains added, changed or deleted information.</source>
-				<target>Über folgende Änderungen wird man informiert: 
+				<target state="translated">Über folgende Änderungen wird man informiert: 
 				a) Es wurde ein neuer Termin hinzugefügt für den man eingeplant wurde. 
 				b) Es wurde die Planung verändert und die eigene Zusagen stimmt nicht mehr damit überein.
-				c) Ein Termin wurde abgesagt, für den man bereits eine Zugesage erteilt hat. (In diesem Fall wird die Zusage und die Planung für diesen abgesagten Termin gelöscht. Sollte der Termin wieder reaktivuert werden, wird man informiert, wenn man von der Planung betroffen ist.)</target>
+				c) Ein Termin wurde abgesagt, für den man bereits eine Zusage erteilt hat. (In diesem Fall wird die Zusage und die Planung für diesen abgesagten Termin gelöscht. Sollte der Termin wieder reaktiviert werden, wird man informiert, wenn man von der Planung betroffen ist.)</target>
 			</trans-unit>
 			<trans-unit id="commitmentSettings.form.personalDutyEventReminder">
 				<source>Sends an email when you have an event the next day.</source>
-				<target>Sendet eine E-Mail, wenn Sie eine Veranstaltung am nächsten Tag haben.</target>
+				<target state="translated">Sendet eine E-Mail, wenn Sie eine Veranstaltung am nächsten Tag haben.</target>
 			</trans-unit>
 			<trans-unit id="commitmentSettings.form.submit">
 				<source>Save</source>
-				<target>Speichern</target>
+				<target state="translated">Speichern</target>
 			</trans-unit>
-			<trans-unit id="commitmentSettings.show.legende">
-				<source>Legende</source>
-				<target>legende</target>
-			</trans-unit>
-
 			<trans-unit id="commitmentSettings.error.notLoggedIn">
 				<source>You are not logged in.</source>
-				<target>Sie sind nicht eingeloggt.</target>
+				<target state="translated">Sie sind nicht eingeloggt.</target>
 			</trans-unit>
-
-			<!--  public duty roster -->
-
 			<trans-unit id="dutyRoster.large.header.date">
 				<source>Date</source>
-				<target>Datum</target>
+				<target state="translated">Datum</target>
 			</trans-unit>
 			<trans-unit id="dutyRoster.large.header.event">
 				<source>Event</source>
-				<target>Veranstaltung</target>
+				<target state="translated">Veranstaltung</target>
 			</trans-unit>
 			<trans-unit id="dutyRoster.large.header.targetGroups">
 				<source>Target group</source>
-				<target>Zielgruppe</target>
-			</trans-unit>
-			<trans-unit id="dutyRoster.large.header.descriptions">
-				<source>Descriptions</source>
-				<target>Anmerkungen</target>
+				<target state="translated">Zielgruppe</target>
 			</trans-unit>
 			<trans-unit id="dutyRoster.large.event.canceled">
 				<source>⛔ Canceled</source>
-				<target>⛔ Abgesagt</target>
+				<target state="translated">⛔ Abgesagt</target>
 			</trans-unit>
 			<trans-unit id="dutyRoster.large.link.download.iCalendar">
 				<source>📆 Download the duty roster in the iCal format</source>
-				<target>📆 Dienstplan im iCal-Format als Download</target>
+				<target state="translated">📆 Dienstplan im iCal-Format als Download</target>
 			</trans-unit>
 			<trans-unit id="dutyRoster.small.event.canceled">
 				<source>⛔ Canceled</source>
-				<target>⛔ Abgesagt</target>
+				<target state="translated">⛔ Abgesagt</target>
 			</trans-unit>
 			<trans-unit id="dutyRoster.calendar.label.weekDays">
 				<source>"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"</source>
-				<target state="tanslated">"Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"</target>
+				<target state="translated">"Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"</target>
 			</trans-unit>
 			<trans-unit id="dutyRoster.calendar.label.weekDaysShort">
 				<source>"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"</source>
-				<target state="tanslated">"Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"</target>
+				<target state="translated">"Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"</target>
 			</trans-unit>
 			<trans-unit id="dutyRoster.calendar.label.nextMount">
-				<source>"Next month"</source>
-				<target state="tanslated">Nächster Monat</target>
+				<source>Next month</source>
+				<target state="translated">Nächster Monat</target>
 			</trans-unit>
 			<trans-unit id="dutyRoster.calendar.label.previousMonth">
 				<source>Previous month</source>
-				<target state="tanslated">Vorheriger Monat</target>
+				<target state="translated">Vorheriger Monat</target>
 			</trans-unit>
 			<trans-unit id="dutyRoster.calendar.label.today">
 				<source>Today</source>
-				<target state="tanslated">Heute</target>
+				<target state="translated">Heute</target>
 			</trans-unit>
 			<trans-unit id="dutyRoster.calendar.label.appointmentsOfTheDay">
 				<source>Appointments of the day</source>
-				<target state="tanslated">Termine des Tages</target>
+				<target state="translated">Termine des Tages</target>
 			</trans-unit>
 			<trans-unit id="dutyRoster.calendar.label.monthNames">
 				<source>"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"</source>
-				<target state="tanslated">"Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"</target>
+				<target state="translated">"Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"</target>
 			</trans-unit>
 			<trans-unit id="dutyRoster.calendar.label.canceledAdditionalNote">
 				<source>Canceled</source>
-				<target>Abgesagt</target>
+				<target state="translated">Abgesagt</target>
 			</trans-unit>
-
+			<trans-unit id="taskForceOverview.title">
+				<source>Task force overview</source>
+				<target state="translated">Übersicht der Einsatzkräfte</target>
+			</trans-unit>
+			<trans-unit id="taskForceOverview.show.legende">
+				<source>Legend</source>
+				<target state="translated">Legende</target>
+			</trans-unit>
+			<trans-unit id="taskForceOverview.reason.currentlyOffDuty">
+				<source>Currently off duty</source>
+				<target state="translated">Derzeit außer Dienst</target>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

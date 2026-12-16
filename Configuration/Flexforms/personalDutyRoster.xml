@@ -3,14 +3,12 @@
 	<sheets>
 		<sDEF>
 			<ROOT>
-				<sheetTitle>LLL:EXT:participants/Resources/Private/Language/locallang_be_personalDutyRoster.xlf:flexforms_general.title
-				</sheetTitle>
+				<sheetTitle>LLL:EXT:participants/Resources/Private/Language/locallang_be_personalDutyRoster.xlf:flexforms_general.title</sheetTitle>
 				<type>array</type>
 				<el>
 					<settings.canViewMembers>
 						<exclude>1</exclude>
-						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_personalDutyRoster.xlf:flexforms_general.settings.canViewMembers
-						</label>
+						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_personalDutyRoster.xlf:flexforms_general.settings.canViewMembers</label>
 						<config>
 							<type>select</type>
 							<renderType>selectSingle</renderType>
@@ -20,8 +18,7 @@
 					</settings.canViewMembers>
 					<settings.canViewCurrentlyOffDuty>
 						<exclude>1</exclude>
-						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_personalDutyRoster.xlf:flexforms_general.settings.canViewCurrentlyOffDuty
-						</label>
+						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_personalDutyRoster.xlf:flexforms_general.settings.canViewCurrentlyOffDuty</label>
 						<config>
 							<type>select</type>
 							<renderType>selectSingle</renderType>
@@ -31,8 +28,7 @@
 					</settings.canViewCurrentlyOffDuty>
 					<settings.personalDutyRosterGroups>
 						<exclude>1</exclude>
-						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_personalDutyRoster.xlf:flexforms_general.settings.visibleTargetGroups
-						</label>
+						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_personalDutyRoster.xlf:flexforms_general.settings.visibleTargetGroups</label>
 						<config>
 							<type>select</type>
 							<renderType>selectMultipleSideBySide</renderType>
@@ -42,8 +38,7 @@
 					</settings.personalDutyRosterGroups>
 					<settings.optionalHiddenPersonalDutyRosterGroups>
 						<exclude>1</exclude>
-						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_personalDutyRoster.xlf:flexforms_general.settings.optionalUserHiddenTargetGroups
-						</label>
+						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_personalDutyRoster.xlf:flexforms_general.settings.optionalUserHiddenTargetGroups</label>
 						<config>
 							<type>select</type>
 							<renderType>selectMultipleSideBySide</renderType>
@@ -53,8 +48,7 @@
 					</settings.optionalHiddenPersonalDutyRosterGroups>
 					<settings.dutyRosterStorageUids>
 						<exclude>1</exclude>
-						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_personalDutyRoster.xlf:flexforms_general.settings.dutyRosterStorageUids
-						</label>
+						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_personalDutyRoster.xlf:flexforms_general.settings.dutyRosterStorageUids</label>
 						<config>
 							<type>select</type>
 							<renderType>selectTree</renderType>
@@ -69,8 +63,7 @@
 					</settings.dutyRosterStorageUids>
 					<settings.planningStorageUid>
 						<exclude>1</exclude>
-						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_personalDutyRoster.xlf:flexforms_general.settings.planningStorageUid
-						</label>
+						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_personalDutyRoster.xlf:flexforms_general.settings.planningStorageUid</label>
 						<config>
 							<type>select</type>
 							<renderType>selectTree</renderType>
@@ -86,21 +79,18 @@
 					</settings.planningStorageUid>
 					<settings.displayScheduledStateIfExternalPlanningUse>
 						<exclude>1</exclude>
-						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_personalDutyRoster.xlf:flexforms_general.settings.displayScheduledStateIfExternalPlanningUse
-						</label>
+						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_personalDutyRoster.xlf:flexforms_general.settings.displayScheduledStateIfExternalPlanningUse</label>
 						<config>
 							<type>check</type>
 							<renderType>checkboxToggle</renderType>
-							<items >
-								<numIndex index="0">
-									<value index="1">1</value>
+							<items type="array">
+								<numIndex index="0" type="array">
 									<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_personalDutyRoster.xlf:flexforms_general.settings.displayScheduledStateIfExternalPlanningUse.value.label</label>
-								</numIndex> 
+								</numIndex>
 							</items>
 							<default>1</default>
 						</config>
 					</settings.displayScheduledStateIfExternalPlanningUse>
-
 				</el>
 			</ROOT>
 		</sDEF>

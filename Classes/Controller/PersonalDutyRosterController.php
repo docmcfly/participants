@@ -23,16 +23,16 @@ use Cylancer\Participants\Domain\Repository\FrontendUserRepository;
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 class PersonalDutyRosterController extends AbstractController
 {
 
     // SETTINGS -------------------------------------------
-    private const CAN_VIEW_MEMBERS = 'canViewMembers';
+    public const CAN_VIEW_MEMBERS = 'canViewMembers';
 
-    private const CAN_VIEW_CURRENTLY_OFF_DUTY = 'canViewCurrentlyOffDuty';
+    public const CAN_VIEW_CURRENTLY_OFF_DUTY = 'canViewCurrentlyOffDuty';
 
     public const PERSONAL_DUTY_ROSTER_GROUPS = 'personalDutyRosterGroups';
 
@@ -46,10 +46,10 @@ class PersonalDutyRosterController extends AbstractController
     private const LIST_TYPE = 'participants_personaldutyroster';
 
     public function __construct(
-        private MiscService $miscService,
-        private readonly FrontendUserService $frontendUserService,
-        private SiteFinder $siteFinder,
-        private Context $context,
+        MiscService $miscService,
+        FrontendUserService $frontendUserService,
+        SiteFinder $siteFinder,
+        Context $context,
         private readonly CommitmentRepository $commitmentRepository,
         private readonly FrontendUserRepository $frontendUserRepository,
         private readonly PersonalDutyRosterService $personalDutyRosterService,
@@ -95,7 +95,7 @@ class PersonalDutyRosterController extends AbstractController
             // debug($u);
             $this->frontendUserRepository->update($u);
         }
-        return GeneralUtility::makeInstance(ForwardResponse::class, 'show');
+        return new ForwardResponse('show');
     }
 
     public function showAction(): ResponseInterface
@@ -115,24 +115,10 @@ class PersonalDutyRosterController extends AbstractController
 
             $personalDutyRosterFilterSettings->setOnlyScheduledEvents($user->getOnlyScheduledEvents());
 
-            $canViewMembers = false;
-            $allowGroup = $this->settings['canViewMembers'];
-            foreach ($user->getUserGroup() as $ug) {
-                if ($this->frontendUserService->contains($ug, $allowGroup)) {
-                    $canViewMembers = true;
-                    break;
-                }
-            }
+            $canViewMembers = $this->frontendUserService->isCurrentUserMemberOf($this->settings[PersonalDutyRosterController::CAN_VIEW_MEMBERS] ?? null);
             $this->view->assign('canViewMembers', $canViewMembers);
 
-            $canViewCurrentlyOffDuty = false;
-            $allowGroup = $this->settings['canViewCurrentlyOffDuty'];
-            foreach ($user->getUserGroup() as $ug) {
-                if ($this->frontendUserService->contains($ug, $allowGroup)) {
-                    $canViewCurrentlyOffDuty = true;
-                    break;
-                }
-            }
+            $canViewCurrentlyOffDuty = $this->frontendUserService->isCurrentUserMemberOf($this->settings[PersonalDutyRosterController::CAN_VIEW_CURRENTLY_OFF_DUTY] ?? null);
             $this->view->assign('canViewCurrentlyOffDuty', $canViewCurrentlyOffDuty);
 
             $startMoment = new \DateTime();
@@ -151,7 +137,10 @@ class PersonalDutyRosterController extends AbstractController
         } else {
             $this->view->assign('counts', []);
         }
-        return $this->htmlResponse();
+        // experimental: prevent browsers/proxies from serving a stale page (bfcache, back navigation)
+        return $this->htmlResponse()
+            ->withHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
+            ->withHeader('Pragma', 'no-cache');
     }
 
     private function getContentObjectUid(): int

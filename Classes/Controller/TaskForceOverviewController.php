@@ -20,7 +20,7 @@ use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 class TaskForceOverviewController extends ActionController
@@ -110,14 +110,16 @@ class TaskForceOverviewController extends ActionController
         }
 
         if ($canViewCurrentlyOfDuty) {
-            $currentlyOffDutyUsers = $this->frontendUserRepository->findByCurrentlyOffDuty(true);
+            $currentlyOffDutyUsers = $this->frontendUserRepository->findCurrentlyOffDuty();
             /** @var FrontendUser $codu */
             foreach ($currentlyOffDutyUsers as $codu) {
-                if ($this->isInTheFuture($codu->getCurrentlyOffDutyUntil())) {
+                // users without an end date are off duty too, but they are not listed here
+                if ($codu->isOffDuty() && !empty($codu->getCurrentlyOffDutyUntil())
+                    && $codu->getCurrentlyOffDutyUntil() !== '0000-00-00') {
                     $to = new TimeOut();
                     $to->setUser($codu);
                     $to->setUntil($codu->getCurrentlyOffDutyUntil());
-                    $timeOuts[LocalizationUtility::translate('taskForceOverview.reason.currentlyOffDuty', 'Usertools')][] = $to;
+                    $timeOuts[LocalizationUtility::translate('taskForceOverview.reason.currentlyOffDuty', 'Participants')][] = $to;
                 }
             }
         }
@@ -144,22 +146,13 @@ class TaskForceOverviewController extends ActionController
         $this->view->assign(TaskForceOverviewController::SPECIAL_FORCES, $this->frontendUserGroupRepository->findByUid(intval($this->settings[TaskForceOverviewController::SPECIAL_FORCES])));
         $this->view->assign('currentUser', $this->frontendUserService->getCurrentUser());
 
-        $this->view->assign(TaskForceOverviewController::SPECIAL_FORCES_COLOR, '<style type="text/css">
-        .specialForces {
-            background-color: ' . $this->settings[TaskForceOverviewController::SPECIAL_FORCES_COLOR] . ' !important
-        }
-        </style>');
+        $this->view->assign(TaskForceOverviewController::SPECIAL_FORCES_COLOR, $this->settings[TaskForceOverviewController::SPECIAL_FORCES_COLOR] ?? '');
         $cg = \intval(date('m')) % 2;
         $this->view->assign(TaskForceOverviewController::CURRENT_FIRE_DEPARTMENT_GROUP, $cg);
         $this->view->assign(TaskForceOverviewController::FIRE_DEPARTMENT_GROUP_1 . 'Marker', $cg == 1 ? 'background-color: ' . $this->settings[TaskForceOverviewController::CURRENT_FIRE_DEPARTMENT_GROUP_COLOR] . ';' : '');
         $this->view->assign(TaskForceOverviewController::FIRE_DEPARTMENT_GROUP_2 . 'Marker', $cg == 0 ? 'background-color: ' . $this->settings[TaskForceOverviewController::CURRENT_FIRE_DEPARTMENT_GROUP_COLOR] . ';' : '');
 
         return $this->htmlResponse();
-    }
-
-    private static function isInTheFuture(?string $until): bool
-    {
-        return $until == null ? false : \DateTime::createFromFormat('Y-m-d', $until)->getTimestamp() > time();
     }
 
     private static function getUids(array $array): array
@@ -174,7 +167,7 @@ class TaskForceOverviewController extends ActionController
         $return = [];
         /** @var FrontendUser $u */
         foreach ($users as $u) {
-            if (!$u->getCurrentlyOffDuty() && !\in_array($u->getUid(), $userUids)) {
+            if (!$u->isOffDuty() && !\in_array($u->getUid(), $userUids)) {
                 $return[] = $u;
             }
         }

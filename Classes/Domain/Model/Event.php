@@ -5,12 +5,14 @@ use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
 
 /**
- * This file is part of the "Participants" extension for TYPO3 CMS.
+ *
+ * This file is part of the "Participants" Extension for TYPO3 CMS.
  *
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
+ *
  */
 class Event extends AbstractEntity
 {
@@ -95,11 +97,18 @@ class Event extends AbstractEntity
      */
     protected int $current = -1;
 
+    public const DURATION_SOURCE_OWN = 0;
+    public const DURATION_SOURCE_EVENT_TYPE = 1;
+
     /**
-     *
-     * @var int
+     * where the duration comes from: DURATION_SOURCE_OWN or DURATION_SOURCE_EVENT_TYPE
      */
-    protected int $duration = 3;
+    protected int $durationSource = self::DURATION_SOURCE_OWN;
+
+    /**
+     * own duration in minutes (only used, if the duration source is DURATION_SOURCE_OWN)
+     */
+    protected int $durationMinutes = 180;
 
     /**
      *
@@ -410,23 +419,42 @@ class Event extends AbstractEntity
         $this->time = $time->format('H:i:s');
     }
 
-    /**
-     *
-     * @return int
-     */
-    public function getDuration(): int
+    public function getDurationSource(): int
     {
-        return $this->duration;
+        return $this->durationSource;
+    }
+
+    public function setDurationSource(int $durationSource): void
+    {
+        $this->durationSource = $durationSource;
     }
 
     /**
-     *
-     * @param int $duration
-     * @return void
+     * The own duration in minutes (ignored while the duration of the event type is used).
      */
-    public function setDuration($duration): void
+    public function getDurationMinutes(): int
     {
-        $this->duration = $duration;
+        return $this->durationMinutes;
+    }
+
+    public function setDurationMinutes(int $durationMinutes): void
+    {
+        $this->durationMinutes = $durationMinutes;
+    }
+
+    /**
+     * The duration in minutes that counts: the own one or the one of the event type.
+     * An event type without a duration (0) cannot be inherited: the own duration counts.
+     */
+    public function getEffectiveDurationMinutes(): int
+    {
+        if ($this->durationSource === self::DURATION_SOURCE_EVENT_TYPE) {
+            $typeDuration = $this->getEventType()->getDuration();
+            if ($typeDuration > 0) {
+                return $typeDuration;
+            }
+        }
+        return $this->durationMinutes;
     }
 
     /**
@@ -673,7 +701,7 @@ class Event extends AbstractEntity
      * @param string $publicDescription
      * @return void
      */
-    public function setPublicDescription(bool $publicDescription): void
+    public function setPublicDescription(string $publicDescription): void
     {
         $this->publicDescription = $publicDescription;
     }
@@ -725,9 +753,17 @@ class Event extends AbstractEntity
         $this->externalPlanningLink = $externalPlanningLink;
     }
 
+    /**
+     * true, if the event ends on another day than it starts (the list then shows the end date, too).
+     */
+    public function getEndsOnOtherDay(): bool
+    {
+        return $this->getEndTime()->format('Y-m-d') !== $this->getDateTime()->format('Y-m-d');
+    }
+
     public function getEndTime(): \DateTime
     {
-        return $this->getDateTime()->add(\DateInterval::createFromDateString($this->getDuration() . ' hours'));
+        return $this->getDateTime()->add(new \DateInterval('PT' . $this->getEffectiveDurationMinutes() . 'M'));
     }
 
 }

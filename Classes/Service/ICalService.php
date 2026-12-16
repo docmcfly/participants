@@ -5,12 +5,13 @@ use Cylancer\Participants\Domain\Model\Event;
 use TYPO3\CMS\Core\SingletonInterface;
 
 /**
+ *
  * This file is part of the "Participants" Extension for TYPO3 CMS.
  *
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 class ICalService implements SingletonInterface
@@ -57,7 +58,9 @@ END:VTIMEZONE';
         foreach ($events as $event) {
             $tmp[] = 'BEGIN:VEVENT';
             $tmp[] = 'CREATED:' . date('Ymd', $event->getCrdate()) . 'T' . date("His", $event->getCrdate()) . 'Z';
-            $tmp[] = 'DTSTAMP:' . date("Ymd", $event->getTstamp()) . 'T' . date("His", $event->getTstamp()) . 'Z';
+            // a change of the event type (title, groups, duration) changes all its events, too
+            $stamp = max($event->getTstamp(), $event->getEventType()->getTstamp());
+            $tmp[] = 'DTSTAMP:' . date("Ymd", $stamp) . 'T' . date("His", $stamp) . 'Z';
             $tmp[] = 'UID:dutyRoster-' . $event->getUid() . '@' . $domain;
             if ($event->getfullDay()) {
                 $tmp[] = 'DTSTART;VALUE=DATE:' . $event->getDate()->format("Ymd");
@@ -65,7 +68,7 @@ END:VTIMEZONE';
 
             } else {
                 $tmp[] = 'DTSTART;TZID=Europe/Berlin:' . $event->getDate()->format("Ymd") . 'T' . $event->getTime()->format("His");
-                $tmp[] = 'DTEND;TZID=Europe/Berlin:' . $event->getDate()->format("Ymd") . 'T' . $event->getTime()->modify('+' . $event->getDuration() . ' hours')->format("His");
+                $tmp[] = 'DTEND;TZID=Europe/Berlin:' . $event->getEndTime()->format("Ymd\THis");
             }
 
             $tmp[] = 'SUMMARY:🚒 ' . htmlspecialchars($event->getEventType()->getTitle());

@@ -10,12 +10,13 @@ use TYPO3\CMS\Extbase\Persistence\Repository;
 use Cylancer\Participants\Domain\Model\Event;
 
 /**
+ *
  * This file is part of the "Participants" Extension for TYPO3 CMS.
  *
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 class EventRepository extends Repository
@@ -31,6 +32,20 @@ class EventRepository extends Repository
     protected function getQueryBuilder(string $table): QueryBuilder
     {
         return GeneralUtility::makeInstance(ConnectionPool::class)->getQueryBuilderForTable($table);
+    }
+
+    /**
+     * Also finds hidden and deleted events.
+     */
+    public function findByUidIncludingRemoved(int $uid): ?Event
+    {
+        $query = $this->createQuery();
+        $query->getQuerySettings()
+            ->setRespectStoragePage(false)
+            ->setIgnoreEnableFields(true)
+            ->setIncludeDeleted(true);
+
+        return $query->matching($query->equals('uid', $uid))->execute()->getFirst();
     }
 
     public function findTomorrowsEvents(): array
@@ -61,7 +76,7 @@ class EventRepository extends Repository
         return $return;
     }
 
-    public function findEvents(int $limit = EventRepository::UNLIMITED, array $storageUids = null, bool $inclusiveCanceledEvents = true, bool $startWithToday = false, bool $onlyPublic = true): array
+    public function findEvents(int $limit = EventRepository::UNLIMITED, ?array $storageUids = null, bool $inclusiveCanceledEvents = true, bool $startWithToday = false, bool $onlyPublic = true): array
     {
         $qb = $this->getQueryBuilder('tx_participants_domain_model_event');
         $qb->select('tx_participants_domain_model_event.uid')
@@ -209,13 +224,15 @@ class EventRepository extends Repository
         $data = [];
         foreach ($this->findEventsAt($from, $until, $visibility, $limit, $inclusiveCanceledEvents) as $e) {
             /** @var Event $e */
-            if (!(($this->getEndTime($e) < $from) || ($this->getStartTime($e) > $until))) {
+            $start = $this->getStartTime($e);
+            $end = (clone $start)->add(new \DateInterval('PT' . $e->getEffectiveDurationMinutes() . 'M'));
+            if (!(($end < $from) || ($start > $until))) {
                 $tmp = [];
                 $tmp['description'] = htmlspecialchars($e->getEventType()->getTitle() . ' (' . $e->getDate()->format('d.m.Y') . ')');
                 $tmp['title'] = htmlspecialchars($e->getEventType()->getTitle());
                 $tmp['begin_date'] = htmlspecialchars($e->getDate()->format('d.m.Y'));
-                $tmp['start'] = $this->getStartTime($e);
-                $tmp['end'] = $this->getEndTime($e);
+                $tmp['start'] = $start;
+                $tmp['end'] = $end;
                 $data[] = $tmp;
             }
         }
@@ -223,23 +240,14 @@ class EventRepository extends Repository
         return $return;
     }
 
-
+    /**
+     * Date and time as stored (also for full day events; the interface for cy_lending has always worked like this).
+     */
     private function getStartTime(Event $event): \DateTime
     {
         $date = $event->getDate();
         $time = $event->getTime();
-        $return = new \DateTimeImmutable();
-        $return = $return->setDate($date->format('Y'), $date->format('m'), $date->format('d'))->setTime($time->format('H'), $time->format('i'), $time->format('s'));
-        return \DateTime::createFromImmutable($return);
+        return (new \DateTime())->setDate((int) $date->format('Y'), (int) $date->format('m'), (int) $date->format('d'))
+            ->setTime((int) $time->format('H'), (int) $time->format('i'), (int) $time->format('s'));
     }
-
-    private function getEndTime(Event $event): \DateTime
-    {
-        $date = $event->getDate();
-        $time = $event->getTime();
-        $return = new \DateTimeImmutable();
-        $return = $return->setDate($date->format('Y'), $date->format('m'), $date->format('d'))->setTime($time->format('H'), $time->format('i'), $time->format('s'))->add(new \DateInterval("PT{$event->getDuration()}H"));
-        return \DateTime::createFromImmutable($return);
-    }
-
 }

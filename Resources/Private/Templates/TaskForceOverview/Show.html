@@ -1,48 +1,12 @@
-<!DOCTYPE html PUBLIC "-//WC//DTD XHTML . Strict//EN"
-	"http://www.w.org/TR/xhtml/DTD/xhtml-strict.dtd">
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:c="http://typo3.org/ns/Cylancer/Participants/ViewHelpers"
-	data-namespace-typo3-fluid="true" xmlns="http://www.w.org//xhtml" xml:lang="en" lang="en"
->
-<head>
-<meta http-equiv="content-type" content="text/html;charset=utf-8" />
-</head>
-<body>
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+	data-namespace-typo3-fluid="true">
+
 	<f:layout name="Default" />
 	<f:section name="content">
-		<style type="text/css">
-.margin0 {
-	margin-left: 0;
-	margin-right: 0;
-}
-
-.fireFighter {
-	width: 15rem;
-	padding: .5rem 1rem .5rem 1rem;
-	margin-right: .5rem;
-	margin-bottom: .5rem;
-	vertical-align: middle;
-}
-
-.fireFighter * {
-	margin: auto;
-	text-align: center;
-}
-
-.fireFighter details {
-	margin: auto;
-	text-align: left;
-}
-
-.fireDepartmentGroup {
-	padding: .5rem 1rem .5rem 1rem;
-}
-.card-text:last-child {
-    margin-bottom: .5rem;
-}
-
-</style>
-		<f:format.htmlentitiesDecode>{specialForcesColor}</f:format.htmlentitiesDecode>
-		<div class="card profile taskForceOverview">
+		<f:asset.css identifier="personalDutyRoster_custom_style"
+			href="EXT:participants/Resources/Public/Css/tx_participants_custom_style.css" />
+		<div class="card profile taskForceOverview"
+			style="{f:if(condition: specialForcesColor, then: '--special-forces-color: {specialForcesColor};')}">
 			<f:security.ifAuthenticated>
 				<f:then>
 					<f:render section="authenticated" arguments="{_all}" />
@@ -193,5 +157,5 @@
 			</div>
 		</div>
 	</f:section>
-</body>
+
 </html>

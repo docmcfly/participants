@@ -1,11 +1,8 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<xliff version="1.0">
-	<file source-language="en" datatype="plaintext" original="messages" date="2020-03-18T15:36:48Z" product-name="participants">
-		<header />
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+	<file source-language="en" datatype="plaintext" original="EXT:participants/Resources/Private/Language/locallang_db.xlf" product-name="participants">
+		<header/>
 		<body>
-
-			<!--  COMMITMENT -->
-
 			<trans-unit id="tx_participants_domain_model_commitment">
 				<source>Commitment</source>
 			</trans-unit>
@@ -14,15 +11,12 @@
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_commitment.present.option.unknown">
 				<source>Unknown</source>
-				<target state="tanslated">Unbestimmt (Noch nicht festgelegt)</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_commitment.present.option.notPresent">
 				<source>Not present</source>
-				<target state="tanslated">Nicht anwesend</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_commitment.present.option.present">
 				<source>Present</source>
-				<target state="tanslated">Anwesend</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_commitment.present_default">
 				<source>Present Default</source>
@@ -33,17 +27,9 @@
 			<trans-unit id="tx_participants_domain_model_feUsers">
 				<source>User</source>
 			</trans-unit>
-
-
-			<!--  USER  -->
-
-			<trans-unit id="tx_participants_domain_model_feUsers.tx_extbase_type">
-				<source>Participants</source>
-			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_feUsers.tab_settings">
 				<source>Participation (duty roster)</source>
 			</trans-unit>
-
 			<trans-unit id="tx_participants_domain_model_feUsers.hidden_personal_duty_roster_groups">
 				<source>Hidden personal duty roster groups</source>
 			</trans-unit>
@@ -59,9 +45,6 @@
 			<trans-unit id="tx_participants_domain_model_feUsers.show_only_scheduled_events">
 				<source>Show only scheduled events</source>
 			</trans-unit>
-
-			<!-- TIME_OUT -->
-
 			<trans-unit id="tx_participants_domain_model_time_out.from">
 				<source>From</source>
 			</trans-unit>
@@ -77,13 +60,6 @@
 			<trans-unit id="tx_participants_domain_model_time_out.title">
 				<source>Time out</source>
 			</trans-unit>
-			<trans-unit id="tx_participants_domain_model_time_out.description">
-				<source>Contains all entries from a user time offes.</source>
-			</trans-unit>
-
-
-			<!--  EVENT_TYPE -->
-
 			<trans-unit id="tx_participants_domain_model_event_type.title">
 				<source>Event type</source>
 			</trans-unit>
@@ -99,10 +75,6 @@
 			<trans-unit id="tx_participants_domain_model_event_type.usergroups">
 				<source>Website user group</source>
 			</trans-unit>
-
-
-			<!--  EVENT -->
-
 			<trans-unit id="tx_participants_domain_model_event.title">
 				<source>Event</source>
 			</trans-unit>
@@ -145,7 +117,6 @@
 			<trans-unit id="tx_participants_domain_model_event.externalPlanningLink">
 				<source>Link to an external event planning</source>
 			</trans-unit>
-
 			<trans-unit id="tx_participants_domain_model_event.date">
 				<source>Date</source>
 			</trans-unit>
@@ -161,8 +132,65 @@
 			<trans-unit id="tx_participants_domain_model_event.time">
 				<source>Time</source>
 			</trans-unit>
-			<trans-unit id="tx_participants_domain_model_event.duration">
-				<source>Duration in hours</source>
+			<trans-unit id="tx_participants_domain_model_event.durationSource">
+				<source>Duration</source>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event.durationSource.option.own">
+				<source>Own duration</source>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event.durationSource.option.inherited">
+				<source>Like the event type...</source>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event.durationMinutes">
+				<source>Duration in minutes</source>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event.durationInfo">
+				<source>Duration of the event type</source>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event.durationInfo.noType">
+				<source>Select an event type first.</source>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event.durationInfo.notSet">
+				<source>The event type has no duration yet. The own duration of the event counts (%s).</source>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event_type.duration">
+				<source>Usual duration in minutes</source>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event_type.duration.description">
+				<source>Events of this type take over this duration unless they have their own. It can be set when the event type is created and as long as no event uses it. Afterwards it is changed in the tab "Adjust events" (permission required).</source>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event_type.tabAdjustEvents">
+				<source>Adjust events</source>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event_type.transformDuration">
+				<source>New duration in minutes</source>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event_type.transformDuration.description">
+				<source>Changes the usual duration of this event type. Events which inherit it take over the new duration, past events too, unless you hold them below. Leave empty to change nothing. Saving can take longer.</source>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event_type.transformHold">
+				<source>Hold the events that inherit the duration at the old duration</source>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event_type.transformHold.description">
+				<source>The events keep the old duration as their own duration and no longer follow the event type.</source>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event_type.transformHoldUntil">
+				<source>Only events before</source>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event_type.transformHoldUntil.description">
+				<source>Only events before this date are held. Empty: all events that inherit the duration.</source>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event_type.transformInherit">
+				<source>Set existing events with the new duration to inherit</source>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event_type.transformInherit.description">
+				<source>Events with an own duration equal to the new duration follow the event type from now on. Their duration does not change.</source>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event_type.action.result">
+				<source>Duration changed from %1$s to %2$s: %3$d events held at the old duration, %4$d events set to inherit.</source>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event_type.action.noDuration">
+				<source>No (valid) new duration or date given: nothing was changed.</source>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_event.tabGroupSettings">
 				<source>User group settings</source>
@@ -170,19 +198,15 @@
 			<trans-unit id="tx_participants_domain_model_event.tabDescription">
 				<source>Description</source>
 			</trans-unit>
-			<trans-unit id="tx_participants_domain_model_event.tabMiscellaneous">
-				<source>Miscellaneous</source>
-			</trans-unit>
-
-
-			<!--  FE_GROUPS -->
-			<trans-unit id="tx_participants_domain_model_feGroups.participantsTab">
-				<source>Participants</source>
-			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_feGroups.acronym">
 				<source>Acronym</source>
 			</trans-unit>
-
+			<trans-unit id="tx_participants_domain_model_feGroups.tab_settings">
+				<source>Participation (duty roster)</source>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_commitment.event">
+				<source>Event</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

@@ -6,12 +6,12 @@ use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
 
 /**
  *
- * This file is part of the "User tools" Extension for TYPO3 CMS.
+ * This file is part of the "Participants" Extension for TYPO3 CMS.
  *
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 class FrontendUser extends AbstractEntity
@@ -487,4 +487,17 @@ class FrontendUser extends AbstractEntity
 		$this->onlyScheduledEvents = $onlyScheduledEvents;
 		return $this;
 	}
+
+    /**
+     * Off duty: the flag is set and the "until" date is empty or not yet over.
+     */
+    public function isOffDuty(): bool
+    {
+        if (!$this->currentlyOffDuty) {
+            return false;
+        }
+        $until = (string)$this->currentlyOffDutyUntil;
+
+        return $until === '' || $until === '0000-00-00' || substr($until, 0, 10) >= date('Y-m-d');
+    }
 }

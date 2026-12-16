@@ -2,6 +2,17 @@
 
 defined('TYPO3') || die('Access denied.');
 
+/**
+ *
+ * This file is part of the "Participants" Extension for TYPO3 CMS.
+ *
+ * For the full copyright and license information, please read the
+ * LICENSE.txt file that was distributed with this source code.
+ *
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
+ *
+ */
+
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 
 $translationPath = 'LLL:EXT:participants/Resources/Private/Language/locallang_db.xlf:tx_participants_domain_model_feUsers';
@@ -25,12 +36,6 @@ ExtensionManagementUtility::addTCAcolumns('fe_users', [
         'config' => [
             'type' => 'check',
             'renderType' => 'checkboxToggle',
-            'items' => [
-                [
-                    0 => '',
-                    1 => '',
-                ]
-            ],
             'readOnly' => true,
             'default' => 0,
         ]
@@ -40,12 +45,6 @@ ExtensionManagementUtility::addTCAcolumns('fe_users', [
         'config' => [
             'type' => 'check',
             'renderType' => 'checkboxToggle',
-            'items' => [
-                [
-                    0 => '',
-                    1 => '',
-                ]
-            ],
             'readOnly' => true,
             'default' => 1,
         ]
@@ -55,12 +54,6 @@ ExtensionManagementUtility::addTCAcolumns('fe_users', [
         'config' => [
             'type' => 'check',
             'renderType' => 'checkboxToggle',
-            'items' => [
-                [
-                    0 => '',
-                    1 => '',
-                ]
-            ],
             'readOnly' => true,
             'default' => 1,
         ]
@@ -70,12 +63,6 @@ ExtensionManagementUtility::addTCAcolumns('fe_users', [
         'config' => [
             'type' => 'check',
             'renderType' => 'checkboxToggle',
-            'items' => [
-                [
-                    0 => '',
-                    1 => '',
-                ]
-            ],
             'readOnly' => true,
             'default' => 1,
         ]

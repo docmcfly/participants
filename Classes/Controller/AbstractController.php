@@ -9,22 +9,22 @@ use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 
 /**
  *
- * This file is part of the "participants" Extension for TYPO3 CMS.
+ * This file is part of the "Participants" Extension for TYPO3 CMS.
  *
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 class AbstractController extends ActionController
 {
 
     public function __construct(
-        private readonly MiscService $miscService,
-        private readonly FrontendUserService $frontendUserService,
-        private readonly SiteFinder $siteFinder,
-        private readonly Context $context,
+        protected readonly MiscService $miscService,
+        protected readonly FrontendUserService $frontendUserService,
+        protected readonly SiteFinder $siteFinder,
+        protected readonly Context $context,
     ) {
     }
 

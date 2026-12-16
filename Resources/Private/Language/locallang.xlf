@@ -1,10 +1,8 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<xliff version="1.0">
-	<file source-language="en" datatype="plaintext" original="messages" date="2020-03-07T20:32:59Z" product-name="participants">
-		<header />
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+	<file source-language="en" datatype="plaintext" original="EXT:participants/Resources/Private/Language/locallang.xlf" product-name="participants">
+		<header/>
 		<body>
-
-			<!-- personal duty roster -->
 			<trans-unit id="personalDutyRoster.list.present">
 				<source>Present</source>
 			</trans-unit>
@@ -20,12 +18,6 @@
 			<trans-unit id="personalDutyRoster.list.for">
 				<source>For</source>
 			</trans-unit>
-			<trans-unit id="personalDutyRoster.list.presentOverview">
-				<source>Present overview</source>
-			</trans-unit>
-			<trans-unit id="personalDutyRoster.list.allMembers">
-				<source>All members</source>
-			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.members">
 				<source>Members</source>
 			</trans-unit>
@@ -39,11 +31,11 @@
 				<source>List of Members ...</source>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.members.nobody">
-				<source>None members</source>
+				<source>No members</source>
 			</trans-unit>
-			<trans-unit id="personalDutyRoster.list.members.currentlyOffDuty"><source>( &#128683; Currently off duty )</source>
+			<trans-unit id="personalDutyRoster.list.members.currentlyOffDuty">
+				<source>( 🚫 Currently off duty )</source>
 			</trans-unit>
-
 			<trans-unit id="personalDutyRoster.list.scheduled">
 				<source>Scheduled.</source>
 			</trans-unit>
@@ -53,7 +45,12 @@
 			<trans-unit id="personalDutyRoster.list.externalPlanning">
 				<source>External planning</source>
 			</trans-unit>
-
+			<trans-unit id="personalDutyRoster.list.externalPlanning.vote">
+				<source>Vote</source>
+			</trans-unit>
+			<trans-unit id="personalDutyRoster.list.externalPlanning.page">
+				<source>External page:</source>
+			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.unknown">
 				<source>Not yet set.</source>
 			</trans-unit>
@@ -67,7 +64,7 @@
 				<source>✓</source>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.absent">
-				<source>I am absend</source>
+				<source>I am absent</source>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.absentSymbol">
 				<source>∅</source>
@@ -75,7 +72,6 @@
 			<trans-unit id="personalDutyRoster.list.noneCommitmentsFound">
 				<source>There are no event planning entries for which you can accept or cancel.</source>
 			</trans-unit>
-
 			<trans-unit id="personalDutyRoster.list.download.visibleCalendarEntries.symbols">
 				<source>📅 🔎</source>
 			</trans-unit>
@@ -86,7 +82,7 @@
 				<source>📅 🔎 ✔️</source>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.download.visiblePromisedCalendarEntries">
-				<source>Download visible calendar entries.</source>
+				<source>Download visible promised calendar entries.</source>
 			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.download.promisedCalendarEntries.symbols">
 				<source>📅 ✔️</source>
@@ -109,9 +105,6 @@
 			<trans-unit id="personalDutyRoster.list.download.calendarEntry.symbol">
 				<source>🗓️</source>
 			</trans-unit>
-			<trans-unit id="personalDutyRoster.list.download.calendarEntryFileHelp">
-				<source>This download contains an ICS file. This file contains the calendar entries in CalDAV format. Many calendars can import this file format.</source>
-			</trans-unit>
 			<trans-unit id="personalDutyRoster.list.event.canceled">
 				<source>⛔ Canceled</source>
 			</trans-unit>
@@ -121,10 +114,6 @@
 			<trans-unit id="personalDutyRoster.list.filterSettings.submit">
 				<source>Accept</source>
 			</trans-unit>
-
-
-
-			<!-- Task personal duty roster planning -->
 			<trans-unit id="task.personalDutyRosterPlanning.title">
 				<source>Planning of the personal duty rosters</source>
 			</trans-unit>
@@ -151,46 +140,21 @@
 			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.enableReminder">
 				<source>Enables the reminder for the next event:</source>
-			</trans-unit> 
+			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.personalDutyRosterPageUid">
 				<source>Target page (uid) of the link to the personal duty roster</source>
-			</trans-unit> 
+			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.siteIdentifier">
 				<source>Site identifier</source>
 			</trans-unit>
-			
-			<trans-unit id="task.personalDutyRosterPlanning.error.invalidPage.dutyRosterStorageUids">
-				<source>Duty roster page id is not valid. (Not a number or not a valid page: %1)</source>
-			</trans-unit>
-			<trans-unit id="task.personalDutyRosterPlanning.error.invalidPage.planningStorageUid">
-				<source>Plannung page id is not valid. (is not a number or not a valid page: %1)</source>
-			</trans-unit>
-			<trans-unit id="task.personalDutyRosterPlanning.error.invalidPage.feUserStorageUids">
-				<source>Front end user page id is not valid. (Not a number or not a valid page: %1)</source>
-			</trans-unit>
-			<trans-unit id="task.personalDutyRosterPlanning.error.invalidPage.feUsergroupStorageUids">
-				<source>Front end user group page id is not valid. (Not a number or not a valid page: %1)</source>
-			</trans-unit>
-			<trans-unit id="task.personalDutyRosterPlanning.error.invalidUser.specifiedUserUids">
-				<source>Specified user uids are not valid. (Not a number or not a valid page: %1)</source>
-			</trans-unit>
-			<trans-unit id="task.personalDutyRosterPlanning.error.invalidPage.personalDutyRosterPageUid">
-				<source>The specified target page uid is not a valid page.</source>
-			</trans-unit>
-			<trans-unit id="task.personalDutyRosterPlanning.error.siteNotFound.siteIdentifier">
-				<source>Site with specified identifier not found.</source>
-			</trans-unit>
-			
 			<trans-unit id="task.personalDutyRosterPlanning.updateMail.senderName">
 				<source>Personal duty roster planner</source>
 			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.updateMail.subject">
 				<source>Your personal duty roster is changed</source>
-
 			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.updateMail.salutation">
 				<source>Hello %s,</source>
-
 			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.updateMail.teaser">
 				<source>Your list of own events is updated: </source>
@@ -205,15 +169,14 @@
 				<source>Canceled events: </source>
 			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.updateMail.personalDutyRosterPage">
-				<source>You can see more in yout personal duty roster... </source>
+				<source>You can see more in your personal duty roster... </source>
 			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.updateMail.footer">
 				<source>Check all listed events and update your commitments, please.</source>
 			</trans-unit>
 			<trans-unit id="task.personalDutyRosterPlanning.updateMail.regards">
-				<source>Your adminstration</source>
+				<source>Your administration</source>
 			</trans-unit>
-
 			<trans-unit id="task.personalDutyRosterPlanning.reminderMail.senderName">
 				<source>Personal duty roster planner</source>
 			</trans-unit>
@@ -229,20 +192,15 @@
 			<trans-unit id="task.personalDutyRosterPlanning.reminderMail.personalDutyRosterPage">
 				<source>You can see more in your personal duty roster... </source>
 			</trans-unit>
-			
 			<trans-unit id="task.personalDutyRosterPlanning.reminderMail.regards">
-				<source>Your adminstration</source>
+				<source>Your administration</source>
 			</trans-unit>
-
-			<!-- Timneout management -->
 			<trans-unit id="timeOutManagement.deleteTimeOut">
 				<source>Delete</source>
 			</trans-unit>
 			<trans-unit id="timeOutManagement.list.title">
 				<source>Time out management</source>
 			</trans-unit>
-
-			<!-- add time list -->
 			<trans-unit id="timeOutManagement.list.from">
 				<source>From</source>
 			</trans-unit>
@@ -252,9 +210,6 @@
 			<trans-unit id="timeOutManagement.list.reason">
 				<source>Reason</source>
 			</trans-unit>
-
-
-			<!-- add time out form -->
 			<trans-unit id="timeOutManagement.addTimeOut.title">
 				<source>Add a new time out</source>
 			</trans-unit>
@@ -265,7 +220,7 @@
 				<source>Until</source>
 			</trans-unit>
 			<trans-unit id="timeOutManagement.addTimeOut.updateCommitments">
-				<source>Updtes the comitments</source>
+				<source>Update the commitments</source>
 			</trans-unit>
 			<trans-unit id="timeOutManagement.addTimeOut.reason">
 				<source>Reason</source>
@@ -273,15 +228,12 @@
 			<trans-unit id="timeOutManagement.addTimeOut.submit">
 				<source>Add</source>
 			</trans-unit>
-
 			<trans-unit id="timeOutManagement.addTimeOut.info.savedSuccessful">
-				<source>Successful saved</source>
+				<source>Successfully saved</source>
 			</trans-unit>
 			<trans-unit id="timeOutManagement.addTimeOut.info.deletedSuccessful">
-				<source>Successful deleted</source>
+				<source>Successfully deleted</source>
 			</trans-unit>
-
-			<!-- add time out form :: errors -->
 			<trans-unit id="timeOutManagement.addTimeOut.error.notLoggedIn">
 				<source>You are not logged in.</source>
 			</trans-unit>
@@ -324,11 +276,8 @@
 			<trans-unit id="taskForceOverview.error.notLoggedIn">
 				<source>You are not logged in.</source>
 			</trans-unit>
-
-
-			<!-- commitment settings -->
 			<trans-unit id="commitmentSettings.title">
-				<source>Setting of onw events</source>
+				<source>Settings of your personal duty roster</source>
 			</trans-unit>
 			<trans-unit id="commitmentSettings.form.applyPlanningData">
 				<source>Checked: active logout
@@ -350,14 +299,9 @@
 			<trans-unit id="commitmentSettings.form.submit">
 				<source>Save</source>
 			</trans-unit>
-			<trans-unit id="commitmentSettings.show.legende">
-				<source>Legende</source>
-			</trans-unit>
 			<trans-unit id="commitmentSettings.error.notLoggedIn">
 				<source>You are not logged in.</source>
 			</trans-unit>
-
-			<!-- public duty roster -->
 			<trans-unit id="dutyRoster.large.header.date">
 				<source>Date</source>
 			</trans-unit>
@@ -366,9 +310,6 @@
 			</trans-unit>
 			<trans-unit id="dutyRoster.large.header.targetGroups">
 				<source>Target group</source>
-			</trans-unit>
-			<trans-unit id="dutyRoster.large.header.descriptions">
-				<source>Descriptions</source>
 			</trans-unit>
 			<trans-unit id="dutyRoster.large.event.canceled">
 				<source>⛔ Canceled</source>
@@ -386,7 +327,7 @@
 				<source>"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"</source>
 			</trans-unit>
 			<trans-unit id="dutyRoster.calendar.label.nextMount">
-				<source>"Next month"</source>
+				<source>Next month</source>
 			</trans-unit>
 			<trans-unit id="dutyRoster.calendar.label.previousMonth">
 				<source>Previous month</source>
@@ -403,7 +344,15 @@
 			<trans-unit id="dutyRoster.calendar.label.canceledAdditionalNote">
 				<source>Canceled</source>
 			</trans-unit>
-
+			<trans-unit id="taskForceOverview.title">
+				<source>Task force overview</source>
+			</trans-unit>
+			<trans-unit id="taskForceOverview.show.legende">
+				<source>Legend</source>
+			</trans-unit>
+			<trans-unit id="taskForceOverview.reason.currentlyOffDuty">
+				<source>Currently off duty</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

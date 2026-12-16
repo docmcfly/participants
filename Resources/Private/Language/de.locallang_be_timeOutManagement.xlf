@@ -1,23 +1,23 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<xliff version="1.0">
-	<file source-language="en" datatype="plaintext" original="messages" date="2020-03-18T15:36:48Z" product-name="participants">
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+	<file target-language="de" source-language="en" datatype="plaintext" original="EXT:participants/Resources/Private/Language/locallang_be_timeOutManagement.xlf" product-name="participants">
 		<header/>
 		<body>
 			<trans-unit id="plugin.name">
 				<source>Time out management.</source>
-				<target>Auszeiten-Verwaltung</target>
+				<target state="translated">Auszeiten-Verwaltung</target>
 			</trans-unit>
 			<trans-unit id="plugin.description">
 				<source>With this plugin you can manage your private time outs.</source>
-				<target>Mit diesem Plugin kannst Du Deine persönlichen Auszeiten verwalten.</target>
+				<target state="translated">Mit diesem Plugin kannst Du Deine persönlichen Auszeiten verwalten.</target>
 			</trans-unit>
 			<trans-unit id="flexforms_general.title">
 				<source>Settings</source>
-				<target>Einstellungen</target>
+				<target state="translated">Einstellungen</target>
 			</trans-unit>
 			<trans-unit id="flexforms_general.settings.reasons">
 				<source>Reasons</source>
-				<target>Gründe</target>
+				<target state="translated">Gründe</target>
 			</trans-unit>
 		</body>
 	</file>

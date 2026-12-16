@@ -1,15 +1,12 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<xliff version="1.0">
-	<file source-language="en" datatype="plaintext" original="messages" date="2019-11-29T21:51:04Z" product-name="usertools">
-		<header />
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+	<file target-language="de" source-language="en" datatype="plaintext" original="EXT:participants/Resources/Private/Language/locallang_be.xlf" product-name="participants">
+		<header/>
 		<body>
-			
-			<!-- Plugin group -->
 			<trans-unit id="plugins.group.participants.name">
 				<source>Participants tools</source>
-				<target state="tanslated">Teilnehmer-Werkzeuge</target>
+				<target state="translated">Teilnehmer-Werkzeuge</target>
 			</trans-unit>
-
 		</body>
 	</file>
 </xliff>

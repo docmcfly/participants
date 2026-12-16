@@ -10,12 +10,12 @@ use TYPO3\CMS\Extbase\Persistence\Generic\Typo3QuerySettings;
 
 /**
  *
- * This file is part of the "participants" Extension for TYPO3 CMS.
+ * This file is part of the "Participants" Extension for TYPO3 CMS.
  *
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 
@@ -38,7 +38,7 @@ class EventService implements SingletonInterface
      * @param bool $isPublic
      * @return array
      */
-    public function getCalendarEvents(int $year, int $month, int $ceUid = null, bool $isPublic = false): array
+    public function getCalendarEvents(int $year, int $month, ?int $ceUid = null, bool $isPublic = false): array
     {
         $events = [];
         if ($ceUid != null) {
@@ -71,7 +71,7 @@ class EventService implements SingletonInterface
                 } else {
                     $start = $event->getDateString() . ' ' . $event->getTimeString();
                     $tmp['start'] = $start;
-                    $tmp['end'] = MiscService::addHours(MiscService::stringDateTimetoDateTime($start), $event->getDuration())->format('Y-m-d H:i:s');
+                    $tmp['end'] = $event->getEndTime()->format('Y-m-d H:i:s');
 
                 }
                 $tmp['title'] = $event->getEventType()->getTitle();

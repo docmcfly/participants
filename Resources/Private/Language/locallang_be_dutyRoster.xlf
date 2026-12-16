@@ -1,22 +1,19 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<xliff version="1.0">
-	<file source-language="en" datatype="plaintext" original="messages" date="2020-03-07T20:32:59Z" product-name="participants">
-		<header />
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+	<file source-language="en" datatype="plaintext" original="EXT:participants/Resources/Private/Language/locallang_be_dutyRoster.xlf" product-name="participants">
+		<header/>
 		<body>
 			<trans-unit id="plugin.name">
 				<source>Duty roster</source>
 			</trans-unit>
 			<trans-unit id="plugin.description">
-				<source>This plug displays the duty roster.</source>
+				<source>This plugin displays the duty roster.</source>
 			</trans-unit>
-
-
-
 			<trans-unit id="flexforms_general.title">
 				<source>Settings</source>
 			</trans-unit>
 			<trans-unit id="flexforms_general.settings.hiddenTargetGroups">
-				<source>Hidden target groups</source>
+				<source>Hide the target groups</source>
 			</trans-unit>
 			<trans-unit id="flexforms_general.settings.optionalUserHiddenTargetGroups">
 				<source>Target groups that can optionally be hidden for the user</source>
@@ -27,7 +24,6 @@
 			<trans-unit id="flexforms_general.settings.canViewCurrentlyOffDuty">
 				<source>Can view the currently off duty flag</source>
 			</trans-unit>
-
 			<trans-unit id="flexforms_general.settings.renderType">
 				<source>Render type</source>
 			</trans-unit>
@@ -40,7 +36,6 @@
 			<trans-unit id="flexforms_general.settings.renderType.calendar">
 				<source>Calendar</source>
 			</trans-unit>
-
 			<trans-unit id="flexforms_general.small.settings">
 				<source>Settings of small rendering</source>
 			</trans-unit>
@@ -50,19 +45,14 @@
 			<trans-unit id="flexforms_general.calendar.settings">
 				<source>Settings of calendar rendering</source>
 			</trans-unit>
-
 			<trans-unit id="flexforms_general.settings.smallEventCount">
 				<source>Count of event on the small render type</source>
 			</trans-unit>
 			<trans-unit id="flexforms_general.settings.small.useEventTypeColor">
 				<source>Use the event type color</source>
 			</trans-unit>
-
 			<trans-unit id="flexforms_general.settings.displayEventEndtime">
 				<source>Display the endtime of events</source>
-			</trans-unit>
-			<trans-unit id="flexforms_general.settings.hiddenTargetGroups">
-				<source>Hide the target groups</source>
 			</trans-unit>
 			<trans-unit id="flexforms_general.settings.autoScroll">
 				<source>Automatic scrolling to the next event</source>
@@ -70,7 +60,6 @@
 			<trans-unit id="flexforms_general.settings.large.useEventTypeColor">
 				<source>Use the event type color</source>
 			</trans-unit>
-			
 			<trans-unit id="flexforms_general.settings.calendar.initialMode">
 				<source>Calendar initial settings</source>
 			</trans-unit>
@@ -89,11 +78,9 @@
 			<trans-unit id="flexforms_general.settings.calendar.initialMode.startFixDateMonthCurrentYear">
 				<source>Fixed calendar start date / with the month switcher you can only select months of the current year..</source>
 			</trans-unit>
-
 			<trans-unit id="flexforms_general.settings.calendar.startFixDate">
 				<source>Fixed calendar start date</source>
 			</trans-unit>
-
 			<trans-unit id="flexforms_general.settings.calendar.maxMonthsBack">
 				<source>How many months back can you navigate?</source>
 			</trans-unit>
@@ -109,12 +96,6 @@
 			<trans-unit id="flexforms_general.settings.calendar.useEventTypeColor">
 				<source>Use the event type color</source>
 			</trans-unit>
-			<trans-unit id="flexforms_general.settings.calendar.appointmentSymbol">
-				<source>Appointment symbol</source>
-			</trans-unit>
-			<trans-unit id="flexforms_general.settings.calendar.appointmentSymbol.description">
-				<source>Is displayed on the calendar day if there is an appointment on this day.</source>
-			</trans-unit>
 			<trans-unit id="flexforms_general.settings.calendar.withAppointmentColor">
 				<source>Appointment color</source>
 			</trans-unit>
@@ -124,10 +105,12 @@
 			<trans-unit id="flexforms_general.settings.calendar.displayAppointmentCounter">
 				<source>Display the appointment counter</source>
 			</trans-unit>
-
-
-
-
+			<trans-unit id="flexforms_general.settings.calendar.withAppointmentSymbol">
+				<source>Appointment symbol</source>
+			</trans-unit>
+			<trans-unit id="flexforms_general.settings.calendar.withAppointmentSymbol.description">
+				<source>Is displayed on the calendar day if there is an appointment on this day.</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

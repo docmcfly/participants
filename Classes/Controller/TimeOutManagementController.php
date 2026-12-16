@@ -11,7 +11,6 @@ use Cylancer\Participants\Service\FrontendUserService;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 use Cylancer\Participants\Domain\Model\ValidationResults;
 use TYPO3\CMS\Extbase\Http\ForwardResponse;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
  *
@@ -20,7 +19,7 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 class TimeOutManagementController extends ActionController
@@ -76,21 +75,21 @@ class TimeOutManagementController extends ActionController
         return $this->htmlResponse();
     }
 
-    public function deleteAction(TimeOut $timeout = null): ResponseInterface
+    public function deleteAction(?TimeOut $timeout = null): ResponseInterface
     {
         $validationResults = $this->validate($timeout);
-        if ($this->frontendUserService->isLogged() && $timeout->getUser() != null && $timeout->getUser()->getUid() === $this->frontendUserService->getCurrentUserUid()) {
+        if ($timeout !== null && $this->frontendUserService->isLogged() && $timeout->getUser() != null && $timeout->getUser()->getUid() === $this->frontendUserService->getCurrentUserUid()) {
 
             $this->timeOutRepository->remove($timeout);
             $this->persistenceManager->persistAll();
             $validationResults->addInfo('deletedSuccessful');
         }
-        return GeneralUtility::makeInstance(ForwardResponse::class, 'list')->withArguments([
+        return (new ForwardResponse('list'))->withArguments([
             TimeOutManagementController::VALIDATIOPN_RESULTS => $validationResults
         ]);
     }
 
-    public function createAction(AddTimeOut $addTimeOut = null): ResponseInterface
+    public function createAction(?AddTimeOut $addTimeOut = null): ResponseInterface
     {
         /** @var ValidationResults $validationResults **/
         $validationResults = $this->validate($addTimeOut);
@@ -113,7 +112,7 @@ class TimeOutManagementController extends ActionController
             $validationResults->addInfo('savedSuccessful');
         }
 
-        return GeneralUtility::makeInstance(ForwardResponse::class, 'list')->withArguments([
+        return (new ForwardResponse('list'))->withArguments([
             TimeOutManagementController::ADD_TIME_OUT => $addTimeOut,
             TimeOutManagementController::VALIDATIOPN_RESULTS => $validationResults
         ]);

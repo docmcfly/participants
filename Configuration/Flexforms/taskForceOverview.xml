@@ -3,14 +3,12 @@
 	<sheets>
 		<sDEF>
 			<ROOT>
-				<sheetTitle>LLL:EXT:participants/Resources/Private/Language/locallang_be_taskForceOverview.xlf:flexforms_general.title
-				</sheetTitle>
+				<sheetTitle>LLL:EXT:participants/Resources/Private/Language/locallang_be_taskForceOverview.xlf:flexforms_general.title</sheetTitle>
 				<type>array</type>
 				<el>
 					<settings.localFireChief>
 						<exclude>1</exclude>
-						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_taskForceOverview.xlf:flexforms_general.settings.localFireChief
-						</label>
+						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_taskForceOverview.xlf:flexforms_general.settings.localFireChief</label>
 						<config>
 							<type>select</type>
 							<renderType>selectSingle</renderType>
@@ -20,8 +18,7 @@
 					</settings.localFireChief>
 					<settings.deputyLocalFireChief>
 						<exclude>1</exclude>
-						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_taskForceOverview.xlf:flexforms_general.settings.deputyLocalFireChief
-						</label>
+						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_taskForceOverview.xlf:flexforms_general.settings.deputyLocalFireChief</label>
 						<config>
 							<type>select</type>
 							<renderType>selectSingle</renderType>
@@ -31,26 +28,21 @@
 					</settings.deputyLocalFireChief>
 					<settings.taskForceList>
 						<exclude>1</exclude>
-						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_taskForceOverview.xlf:flexforms_general.settings.taskForceList
-						</label>
+						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_taskForceOverview.xlf:flexforms_general.settings.taskForceList</label>
 						<config>
-							<type>input</type>
-							<renderType>inputLink</renderType>
+							<type>link</type>
 						</config>
 					</settings.taskForceList>
 					<settings.userProfile>
 						<exclude>1</exclude>
-						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_taskForceOverview.xlf:flexforms_general.settings.userProfile
-						</label>
+						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_taskForceOverview.xlf:flexforms_general.settings.userProfile</label>
 						<config>
-							<type>input</type>
-							<renderType>inputLink</renderType>
+							<type>link</type>
 						</config>
 					</settings.userProfile>
 					<settings.fireDepartmentGroupLeader>
 						<exclude>1</exclude>
-						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_taskForceOverview.xlf:flexforms_general.settings.fireDepartmentGroupLeader
-						</label>
+						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_taskForceOverview.xlf:flexforms_general.settings.fireDepartmentGroupLeader</label>
 						<config>
 							<type>select</type>
 							<renderType>selectSingle</renderType>
@@ -60,8 +52,7 @@
 					</settings.fireDepartmentGroupLeader>
 					<settings.specialForces>
 						<exclude>1</exclude>
-						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_taskForceOverview.xlf:flexforms_general.settings.specialForces
-						</label>
+						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_taskForceOverview.xlf:flexforms_general.settings.specialForces</label>
 						<config>
 							<type>select</type>
 							<renderType>selectSingle</renderType>
@@ -71,18 +62,15 @@
 					</settings.specialForces>
 					<settings.specialForcesColor>
 						<exclude>1</exclude>
-						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_taskForceOverview.xlf:flexforms_general.settings.specialForces
-						</label>
+						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_taskForceOverview.xlf:flexforms_general.settings.specialForces</label>
 						<config>
-							<type>input</type>
-							<renderType>colorpicker</renderType>
+							<type>color</type>
 							<size>10</size>
 						</config>
 					</settings.specialForcesColor>
 					<settings.fireDepartmentGroup1>
 						<exclude>1</exclude>
-						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_taskForceOverview.xlf:flexforms_general.settings.fireDepartmentGroup1
-						</label>
+						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_taskForceOverview.xlf:flexforms_general.settings.fireDepartmentGroup1</label>
 						<config>
 							<type>select</type>
 							<renderType>selectSingle</renderType>
@@ -92,8 +80,7 @@
 					</settings.fireDepartmentGroup1>
 					<settings.fireDepartmentGroup2>
 						<exclude>1</exclude>
-						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_taskForceOverview.xlf:flexforms_general.settings.fireDepartmentGroup2
-						</label>
+						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_taskForceOverview.xlf:flexforms_general.settings.fireDepartmentGroup2</label>
 						<config>
 							<type>select</type>
 							<renderType>selectSingle</renderType>
@@ -103,8 +90,7 @@
 					</settings.fireDepartmentGroup2>
 					<settings.withoutDigitalSignalingUnit>
 						<exclude>1</exclude>
-						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_taskForceOverview.xlf:flexforms_general.settings.withoutDigitalSignalingUnit
-						</label>
+						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_taskForceOverview.xlf:flexforms_general.settings.withoutDigitalSignalingUnit</label>
 						<config>
 							<type>select</type>
 							<renderType>selectSingle</renderType>
@@ -114,18 +100,15 @@
 					</settings.withoutDigitalSignalingUnit>
 					<settings.currentFireDepartmentGroupColor>
 						<exclude>1</exclude>
-						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_taskForceOverview.xlf:flexforms_general.settings.currentFireDepartmentGroupColor
-						</label>
+						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_taskForceOverview.xlf:flexforms_general.settings.currentFireDepartmentGroupColor</label>
 						<config>
-							<type>input</type>
-							<renderType>colorpicker</renderType>
+							<type>color</type>
 							<size>10</size>
 						</config>
 					</settings.currentFireDepartmentGroupColor>
 					<settings.canViewCurrentlyOffDuty>
 						<exclude>1</exclude>
-						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_taskForceOverview.xlf:flexforms_general.settings.canViewCurrentlyOffDuty
-						</label>
+						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_taskForceOverview.xlf:flexforms_general.settings.canViewCurrentlyOffDuty</label>
 						<config>
 							<type>select</type>
 							<renderType>selectSingle</renderType>
@@ -133,9 +116,7 @@
 							<minitems>0</minitems>
 						</config>
 					</settings.canViewCurrentlyOffDuty>
-
 					<!-- end of settings -->
-
 				</el>
 			</ROOT>
 		</sDEF>

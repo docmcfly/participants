@@ -1,3 +1,5 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+	xmlns:c="http://typo3.org/ns/Cylancer/Participants/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:variable name="isSpecialForce" value="{c:containsObjectWithUid(uid:specialForces.uid, objects:user.usergroup)}" />
 <div class="card card-text fireFighter {f:if(condition:isSpecialForce, then:'specialForces')}" title="{f:if(condition:isSpecialForce, then:specialForces.title)}">
 	<f:if condition="{currentUser.uid}=={user.uid}">
@@ -34,3 +36,4 @@
 		</details>
 	</f:if>
 </div>
+</html>

@@ -7,17 +7,17 @@ use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 use TYPO3\CMS\Extbase\Persistence\Generic\PersistenceManager;
 use Cylancer\Participants\Service\FrontendUserService;
 use Cylancer\Participants\Domain\Model\FrontendUser;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Http\ForwardResponse;
 use Cylancer\Participants\Domain\Repository\FrontendUserRepository;
 
 /**
+ *
  * This file is part of the "Participants" Extension for TYPO3 CMS.
  *
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 class CommitmentSettingsController extends ActionController
@@ -34,7 +34,7 @@ class CommitmentSettingsController extends ActionController
     {
         /** @var FrontendUser $u */
         $u = $this->frontendUserService->getCurrentUser();
-        if ($u !== false) {
+        if ($u !== null) {
             $s = new CommitmentSettings();
             $s->setApplyPlanningData($u->getApplyPlanningData());
             $s->setInfoMailWhenPersonalDutyRosterChanged($u->getInfoMailWhenPersonalDutyRosterChanged());
@@ -51,8 +51,8 @@ class CommitmentSettingsController extends ActionController
          *
          * @var FrontendUser $u
          */
-        $u = $this->frontendUserRepository->findByUid($this->frontendUserService->getCurrentUserUid());
-        if ($u != null) {
+        $u = $this->frontendUserService->getCurrentUser();
+        if ($u !== null) {
             if ($commitmentSettings->getApplyPlanningData() !== null) {
                 $u->setApplyPlanningData($commitmentSettings->getApplyPlanningData());
             }
@@ -62,6 +62,6 @@ class CommitmentSettingsController extends ActionController
             $this->persistenceManager->persistAll();
         }
 
-        return GeneralUtility::makeInstance(ForwardResponse::class, 'show');
+        return new ForwardResponse('show');
     }
 }

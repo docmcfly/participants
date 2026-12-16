@@ -1,31 +1,43 @@
 {
-	"name" : "cylancer/participants",
-	"type" : "typo3-cms-extension",
-	"description" : "A extension for user participants. ",
-	"license" : "GPL-2.0-or-later",
-	"require" : {
-		"typo3/cms-core" : "^13.4",
-		"cylancer/usertools" : "^4."
-	},
-	"autoload" : {
-		"psr-4" : {
-			"Cylancer\\Participants\\" : "Classes/"
-		}
-	},
-	"authors" : [{
-			"name" : "C. Gogolin",
-			"email" : "service@cylancer.net",
-			"role" : "developer",
-			"homepage" : "https://github.com/docmcfly/participants"
-		}
-	],
-	"support" : {
-		"issues" : "https://github.com/docmcfly/participants/issues",
-		"source" : "https://github.com/docmcfly/participants/master/loginViaEmail"
-	},
-	"extra" : {
-		"typo3/cms" : {
-			"extension-key" : "participants"
-		}
-	}
+    "name": "cylancer/participants",
+    "type": "typo3-cms-extension",
+    "description": "Participants - This extension takes care of all aspects of participation.",
+    "keywords": ["TYPO3", "duty roster", "participation", "time out", "task force"],
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": "^8.2",
+        "typo3/cms-core": "^14.3",
+        "typo3/cms-extbase": "^14.3",
+        "typo3/cms-fluid": "^14.3",
+        "typo3/cms-frontend": "^14.3",
+        "typo3/cms-scheduler": "^14.3",
+        "bk2k/bootstrap-package": "^16.0",
+        "cylancer/usertools": "^5.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "Cylancer\\Participants\\": "Classes/"
+        }
+    },
+    "authors": [
+        {
+            "name": "C. Gogolin",
+            "email": "service@cylancer.net",
+            "role": "developer",
+            "homepage": "https://github.com/docmcfly/participants"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/docmcfly/participants/issues",
+        "source": "https://github.com/docmcfly/participants"
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "participants",
+            "version": "6.8.2",
+            "Package": {
+                "providesPackages": {}
+            }
+        }
+    }
 }

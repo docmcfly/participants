@@ -3,20 +3,17 @@
 	<sheets>
 		<sDEF>
 			<ROOT>
-				<sheetTitle>LLL:EXT:participants/Resources/Private/Language/locallang_be_timeOutManagement.xlf:flexforms_general.title
-				</sheetTitle>
+				<sheetTitle>LLL:EXT:participants/Resources/Private/Language/locallang_be_timeOutManagement.xlf:flexforms_general.title</sheetTitle>
 				<type>array</type>
 				<el>
 					<settings.reasons>
 						<exclude>1</exclude>
-						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_timeOutManagement.xlf:flexforms_general.settings.reasons
-						</label>
+						<label>LLL:EXT:participants/Resources/Private/Language/locallang_be_timeOutManagement.xlf:flexforms_general.settings.reasons</label>
 						<config>
 							<type>text</type>
 						</config>
 					</settings.reasons>
 					<!-- end of settings -->
-
 				</el>
 			</ROOT>
 		</sDEF>
