@@ -6,3 +6,4 @@ services:
 
   Cylancer\Participants\:
     resource: '../Classes/*'
+    exclude: '../Classes/Domain/Model/*'

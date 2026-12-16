@@ -11,10 +11,9 @@ CREATE TABLE tx_participants_domain_model_commitment (
    user int (11) UNSIGNED DEFAULT '0' NOT NULL,
    PRIMARY KEY (uid),
    KEY parent (pid),
-   KEY t3ver_old (t3ver_oid, t3ver_wsid),
    KEY language (l10n_parent, sys_language_uid),
    KEY event (event),
-   KEY userEvent (user, event)
+   KEY userEvent (pid, user, event)
 );
 
 #
@@ -83,6 +82,12 @@ CREATE TABLE tx_participants_domain_model_eventtype (
    description TEXT DEFAULT '',
    usergroups SMALLINT (5) UNSIGNED DEFAULT '0' NOT NULL,
    public SMALLINT (5) UNSIGNED DEFAULT '1' NOT NULL,
+   duration SMALLINT (5) UNSIGNED DEFAULT '0' NOT NULL,
+   duration_new SMALLINT (5) UNSIGNED DEFAULT '0' NOT NULL,
+   transform_duration SMALLINT (5) UNSIGNED DEFAULT '0' NOT NULL,
+   transform_hold SMALLINT (5) UNSIGNED DEFAULT '0' NOT NULL,
+   transform_hold_until date DEFAULT NULL,
+   transform_inherit SMALLINT (5) UNSIGNED DEFAULT '0' NOT NULL,
    PRIMARY KEY (uid),
    KEY parent (pid)
 );
@@ -122,8 +127,11 @@ CREATE TABLE tx_participants_domain_model_event (
    date date DEFAULT '2000-01-01' NOT NULL,
    time time DEFAULT '19:00:00' NOT NULL,
    duration SMALLINT (5) UNSIGNED DEFAULT '0' NOT NULL,
+   duration_source SMALLINT (5) UNSIGNED DEFAULT '0' NOT NULL,
+   duration_minutes SMALLINT (5) UNSIGNED DEFAULT '180' NOT NULL,
    PRIMARY KEY (uid),
-   KEY parent (pid)
+   KEY parent (pid),
+   KEY idx_time (pid, date, canceled, time)
 );
 
 #

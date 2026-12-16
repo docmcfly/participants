@@ -1,19 +1,12 @@
-<!DOCTYPE html PUBLIC "-//WC//DTD XHTML . Strict//EN" "http://www.w.org/TR/xhtml/DTD/xhtml-strict.dtd">
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
-	xmlns:c="http://typo3.org/ns/Cylancer/Participants/ViewHelpers" data-namespace-typo3-fluid="true"
-	xmlns="http://www.w.org//xhtml" xml:lang="en" lang="en">
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:c="http://typo3.org/ns/Cylancer/Participants/ViewHelpers"
+	data-namespace-typo3-fluid="true">
 
-<head>
-	<meta http-equiv="content-type" content="text/html;charset=utf-8" />
-</head>
-
-<body>
 	<f:layout name="Default" />
 	<f:section name="content">
 		<f:asset.css identifier="personalDutyRoster_custom_style" 
 			href="EXT:participants/Resources/Public/Css/tx_participants_custom_style.css" />
-		<f:asset.script identifier="personalDutyRoster_jquery-3.7.1-min.js"
-			src="EXT:participants/Resources/Public/JavaScript/Dist/jquery-3.7.1-min.js" />
+		<f:asset.script identifier="personalDutyRoster.js"
+			src="EXT:participants/Resources/Public/JavaScript/Src/personalDutyRoster.js" />
 		<f:if condition="{personalDutyRosterFilterSettings.usable()}">
 			<div class="accordion" id="accordionExample">
 				<div class="card">
@@ -114,8 +107,19 @@
 		</f:if>
 		<f:variable name="dataOn">{f:translate(key:'personalDutyRoster.list.in')}</f:variable>
 		<f:variable name="dataOff">{f:translate(key:'personalDutyRoster.list.absent')}</f:variable>
+		<f:variable name="offDutyLabel" value="" />
+		<f:if condition="{canViewCurrentlyOffDuty}">
+			<f:variable name="offDutyLabel" value="{f:translate(key:'personalDutyRoster.list.members.currentlyOffDuty')}" />
+		</f:if>
 		<br>
-		<table class="tx_participants table">
+		<table class="tx_participants table js-personalDutyRoster"
+			data-description-unknown="{f:translate(key:'personalDutyRoster.list.unknownSymbol') -> f:format.htmlspecialchars()}&#160;{f:translate(key:'personalDutyRoster.list.unknown') -> f:format.htmlspecialchars()}"
+			data-description-in="{f:translate(key:'personalDutyRoster.list.inSymbol') -> f:format.htmlspecialchars()}&#160;{f:translate(key:'personalDutyRoster.list.in') -> f:format.htmlspecialchars()}"
+			data-description-absent="{f:translate(key:'personalDutyRoster.list.absentSymbol') -> f:format.htmlspecialchars()}&#160;{f:translate(key:'personalDutyRoster.list.absent') -> f:format.htmlspecialchars()}"
+			data-nobody="{f:translate(key:'personalDutyRoster.list.members.nobody') -> f:format.htmlspecialchars()}"
+			data-dropouts="{f:translate(key:'personalDutyRoster.list.dropouts') -> f:format.htmlspecialchars()}"
+			data-undecideds="{f:translate(key:'personalDutyRoster.list.undecideds') -> f:format.htmlspecialchars()}"
+			data-off-duty="{offDutyLabel}">
 			<thead>
 				<tr>
 					<th scope="col">
@@ -162,25 +166,33 @@
 						then:'bg-success', else: 'bg-primary')}</f:variable>
 					<tr>
 						<td class="pt-3" style="border: 0">
+							<f:if condition="{commitment.event.externalPlanningLink} && !{commitment.event.canceled}">
+							<f:then>
+								<f:link.typolink parameter="{commitment.event.externalPlanningLink}" class="btn btn-outline-primary w-100">
+									<f:translate key="personalDutyRoster.list.externalPlanning.vote" />&nbsp;↗
+								</f:link.typolink>
+								<div class="badge bg-info mt-1 w-100">
+									<f:translate key="personalDutyRoster.list.externalPlanning" />
+								</div>
+							</f:then>
+							<f:else>
 							<f:form absolute="true" action="setPresent" name="commitment" object="{commitment}"
 								arguments="{commitment:commitment, ceUid:ceUid}" id="event_{commitment.event.uid}"
-								controller="AjaxConnect" enctype="multipart/form-data">
+								controller="AjaxConnect" enctype="multipart/form-data" additionalAttributes="{autocomplete:'off', 'data-js':'present-form', 'data-event-uid':commitment.event.uid}">
 								<div class="d-flex justify-content-between align-items-center">
 									<f:form.radio property="present" class="d-none"
 										id="event_{commitment.event.uid}_radioUnknown" value="-1"
-										disabled="{f:if(condition:'({commitment.isNotChangable} || {commitment.event.canceled} || {commitment.event.externalPlanningLink}',then:'disabled')}" />
+										disabled="{f:if(condition:'{commitment.isNotChangable} || {commitment.event.canceled} || {commitment.event.externalPlanningLink}',then:'disabled')}" />
 									<f:form.radio property="present" class="btn-check "
 										id="event_{commitment.event.uid}_radioNotPresent" value="1"
-										disabled="{f:if(condition:'({commitment.isNotChangable} || {commitment.event.canceled} || {commitment.event.externalPlanningLink}',then:'disabled')}"
-										additionalAttributes="{onchange:'presentAjaxSubmit({commitment.event.uid})'}" />
+										disabled="{f:if(condition:'{commitment.isNotChangable} || {commitment.event.canceled} || {commitment.event.externalPlanningLink}',then:'disabled')}" />
 									<label style="width:49%" class="btn btn-outline-success"
 										for="event_{commitment.event.uid}_radioNotPresent"
 										title="{f:translate(key:'personalDutyRoster.list.in')}">{f:translate(key:'personalDutyRoster.list.inSymbol')}</label>
 
 									<f:form.radio property="present" class="btn-check "
 										id="event_{commitment.event.uid}_radioPresent" value="0"
-										disabled="{f:if(condition:'{commitment.isNotChangable} || {commitment.event.canceled} || {commitment.event.externalPlanningLink}',then:'disabled')}"
-										additionalAttributes="{onchange:'presentAjaxSubmit({commitment.event.uid})'}" />
+										disabled="{f:if(condition:'{commitment.isNotChangable} || {commitment.event.canceled} || {commitment.event.externalPlanningLink}',then:'disabled')}" />
 									<label style="width:49%" class="btn btn-outline-primary "
 										for="event_{commitment.event.uid}_radioPresent"
 										title="{f:translate(key:'personalDutyRoster.list.absent')}">{f:translate(key:'personalDutyRoster.list.absentSymbol')}</label>
@@ -204,6 +216,8 @@
 									</div>
 								</f:if>
 							</f:form>
+							</f:else>
+							</f:if>
 						</td>
 						<td  class="pt-3"  style="border: 0">
 							<div class="container">
@@ -261,7 +275,7 @@
 									<f:if condition="{commitment.event.externalPlanningLink} && !{displayScheduledStateIfExternalPlanningUse}">
 										<f:then>
 											<div class="badge bg-info" style="display: block">
-												<f:translate key="personalDutyRoster.list.externalPlanning" />
+												<f:translate key="personalDutyRoster.list.externalPlanning.page" />
 											</div>
 
 										</f:then>
@@ -284,7 +298,9 @@
 								<td style="border: 0">
 									<f:if condition="{commitment.event.externalPlanningLink}">
 										<f:then>
-											<f:link.typolink parameter="{commitment.event.externalPlanningLink}"><c:pageTitle parameter="{commitment.event.externalPlanningLink}"/></f:link.typolink>
+											<div class="badge d-block w-100 bg-white text-primary border border-primary text-wrap text-start" style="padding-left: 1em;">
+												<f:if condition="{displayScheduledStateIfExternalPlanningUse}"><f:translate key="personalDutyRoster.list.externalPlanning.page" />&nbsp;</f:if><f:link.typolink parameter="{commitment.event.externalPlanningLink}" class="text-reset fw-normal"><c:pageTitle parameter="{commitment.event.externalPlanningLink}"/></f:link.typolink>
+											</div>
 										</f:then>
 										<f:else>
 											<div class="progress">
@@ -313,7 +329,7 @@
 														data-bs-toggle="collapse"
 														data-bs-target="#members_list_{commitment.event.uid}" aria-expanded="true"
 														aria-controls="members_list_{commitment.event.uid}"
-														onclick="getMembersAjaxSubmit({commitment.event.uid})">
+														data-js="member-button" data-event-uid="{commitment.event.uid}">
 														&nbsp; :: &nbsp;
 														<f:translate key="personalDutyRoster.list.listOfMembers" />
 													</button>
@@ -362,134 +378,6 @@
 			</tbody>
 		</table>
 
-		<f:format.raw>
-			<script defer="defer">
-				let personalDutyRosterListUnknownDescription = '{f:translate(key:"personalDutyRoster.list.unknownSymbol")}&nbsp;{f:translate(key:"personalDutyRoster.list.unknown")}'
-				let personalDutyRosterListInDescription = '{f:translate(key:"personalDutyRoster.list.inSymbol")}&nbsp;{f:translate(key:"personalDutyRoster.list.in")}'
-				let personalDutyRosterListAbsentDescription = '{f:translate(key:"personalDutyRoster.list.absentSymbol")}&nbsp;{f:translate(key:"personalDutyRoster.list.absent")}'
-			</script>
-		</f:format.raw>
-		<script defer>
-			function presentAjaxSubmit(id) {
-				var form = $('#event_' + id);
-				var u = form.attr('action');
-				var service = {
-					ajaxCall: function (data) {
-						$.ajax({
-							method: "POST",
-							url: u,
-							cache: false,
-							data: form.serialize(),
-							success: function (response) {
-								var p = $('#progressbar_' + id)
-								p.html(response['counts']['displayPercent'] + '%')
-								p.css('width', response['counts']['presentPercent'] + '%')
-								var o = $('#overProgressbar_' + id)
-								o.css('width', response['counts']['presentOverPercent'] + '%')
-								$('#presentCount_' + id).html(response['counts']['presentCount'])
-								let description = '???'
-								switch (response.present) {
-									case 0: description = personalDutyRosterListAbsentDescription
-										break;
-									case 1: description = personalDutyRosterListInDescription
-										break;
-									case -1: description = personalDutyRosterListUnknownDescription
-										break;
-								}
-								$("#event_" + id + "_radioDescription").html(description)
-								getMembersAjaxSubmit(id, true)
-							},
-							error: function (jqXHR, textStatus, errorThrow) {
-								console.log(jqXHR.responseText)
-							}
-						});
-					}
-				};
-				service.ajaxCall(form);
-			}
-
-			function getMembersAjaxSubmit(id, refresh = false) {
-				var ml = $('#members_list_' + id)
-				if (refresh | (ml.hasClass('collapsing'))) {
-					var form = $('#member_list_' + id);
-					var u = form.attr('action');
-					var service = {
-						ajaxCall: function (data) {
-							$.ajax(
-								{
-									method: "POST",
-									url: u,
-									cache: false,
-									data: form.serialize(),
-									success: function (response) {
-										var ml = $('#members_list_' + id).first()
-										ml.empty()
-										var m = response['members']
-										if (m != null) {
-											var content = '<ul>'
-											Object.values(m).forEach(value => {
-												content += '<li>'
-												content += value['first_name'] + ' ' + value['last_name']
-													<f:if condition = "{canViewCurrentlyOffDuty}" >
-														if (value['currently_off_duty'] == 1) {
-															content += ' <f:translate key="personalDutyRoster.list.members.currentlyOffDuty" />'
-														}
-													</f:if>
-												content += '</li>'
-											})
-											content += '</ul>'
-											ml.append(content)
-										} else {
-											ml.append('<ul><li><f:translate key="personalDutyRoster.list.members.nobody" /></li></ul>')
-										}
-										var d = response['dropouts']
-										if (d != null && Object.keys(d).length > 0) {
-											var content = '<strong><f:translate key="personalDutyRoster.list.dropouts" /></strong><ul>'
-											Object.values(d).forEach(value => {
-												content += '<li>'
-												content += value['first_name'] + ' ' + value['last_name']
-													<f:if condition = "{canViewCurrentlyOffDuty}" >
-														if (value['currently_off_duty'] == 1) {
-															content += ' <f:translate key="personalDutyRoster.list.members.currentlyOffDuty" />'
-														}
-													</f:if>
-												content += '</li>'
-											})
-											content += '</ul>'
-											ml.append(content)
-										}
-										var d = response['undecideds']
-										if (d != null && Object.keys(d).length > 0) {
-											var content = '<strong><f:translate key="personalDutyRoster.list.undecideds" /></strong><ul>'
-											Object.values(d).forEach(value => {
-												content += '<li>'
-												content += value['first_name'] + ' ' + value['last_name']
-													<f:if condition = "{canViewCurrentlyOffDuty}" >
-														if (value['currently_off_duty'] == 1) {
-															content += ' <f:translate key="personalDutyRoster.list.members.currentlyOffDuty" />'
-														}	
-													</f:if>
-												content += '</li>'
-											})
-											content += '</ul>'
-											ml.append(content)
-										} 
-									},
-									error: function(jqXHR, textStatus, errorThrow) {
-										console.log(jqXHR.response)
-										var ml = $('#members_list_' + id).first()
-										ml.empty()
-										ml.text = 'Loading error...'
-									}
-								});
-							}
-						};
-					service.ajaxCall(form);
-				}
-			}
-
-		</script>
 	</f:section>
-</body>
 
 </html>

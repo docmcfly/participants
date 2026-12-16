@@ -1,12 +1,13 @@
 <?php
 
 /**
+ *
  * This file is part of the "Participants" Extension for TYPO3 CMS.
  *
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 
@@ -18,7 +19,6 @@ return [
         'default_sortby' => 'date ASC, time ASC',
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
-        'versioningWS' => true,
         'languageField' => 'sys_language_uid',
         'transOrigPointerField' => 'l10n_parent',
         'transOrigDiffSourceField' => 'l10n_diffsource',
@@ -27,30 +27,14 @@ return [
             'disabled' => 'hidden',
             'starttime' => 'starttime',
             'endtime' => 'endtime',
-            'type' => 'type',
-            'date' => 'date',
-            'full_day' => 'full_day',
-            'time' => 'time',
-            'duration' => 'duration',
-            'usergroups' => 'usergroups',
-            'public' => 'public',
-            'show_public_usergroups' => 'show_public_usergroups',
-            'public_usergroups' => 'public_usergroups',
-            'description' => 'description',
-            'public_description' => 'public_description',
-            'show_public_description' => 'show_public_description',
-            'canceled' => 'canceled',
-            'external_planning_link' => 'external_planning_link',
         ],
-        'searchFields' => '',
         'iconfile' => 'EXT:participants/Resources/Public/Icons/tx_participants_domain_model_event_type.gif'
     ],
     'types' => [
         '1' => [
-            'showitem' => ' canceled, event_type, public, date, full_day, open_end, time, duration, external_planning_link,'
+            'showitem' => ' canceled, event_type, public, date, full_day, open_end, time, duration_source, duration_info, duration_minutes, external_planning_link,'
                 . '--div--;LLL:EXT:participants/Resources/Private/Language/locallang_db.xlf:tx_participants_domain_model_event.tabGroupSettings, usergroups, show_public_usergroups, public_usergroups, '
                 . '--div--;LLL:EXT:participants/Resources/Private/Language/locallang_db.xlf:tx_participants_domain_model_event.tabDescription, description, show_public_description, public_description, '
-                . '--div--;LLL:EXT:participants/Resources/Private/Language/locallang_db.xlf:tx_participants_domain_model_event.tabMiscellaneous, '
         ]
     ],
     'columns' => [
@@ -74,6 +58,7 @@ return [
             ]
         ],
         'event_type' => [
+            'onChange' => 'reload',
             'label' => 'LLL:EXT:participants/Resources/Private/Language/locallang_db.xlf:tx_participants_domain_model_event.eventType',
             'config' => [
                 'type' => 'select',
@@ -154,12 +139,56 @@ return [
             ]
         ],
 
-        'duration' => [
-            'label' => 'LLL:EXT:participants/Resources/Private/Language/locallang_db.xlf:tx_participants_domain_model_event.duration',
+        'duration_source' => [
+            'label' => 'LLL:EXT:participants/Resources/Private/Language/locallang_db.xlf:tx_participants_domain_model_event.durationSource',
+            'onChange' => 'reload',
             'config' => [
-                'type' => 'input',
-                'eval' => 'num',
-                'default' => 3
+                'type' => 'select',
+                'renderType' => 'selectSingle',
+                'items' => [
+                    [
+                        'label' => 'LLL:EXT:participants/Resources/Private/Language/locallang_db.xlf:tx_participants_domain_model_event.durationSource.option.own',
+                        'value' => 0
+                    ],
+                    [
+                        'label' => 'LLL:EXT:participants/Resources/Private/Language/locallang_db.xlf:tx_participants_domain_model_event.durationSource.option.inherited',
+                        'value' => 1
+                    ],
+                ],
+                'default' => 1
+            ]
+        ],
+        // display only: the duration of the event type (no value is stored)
+        'duration_info' => [
+            'label' => 'LLL:EXT:participants/Resources/Private/Language/locallang_db.xlf:tx_participants_domain_model_event.durationInfo',
+            'displayCond' => 'FIELD:duration_source:=:1',
+            'config' => [
+                'type' => 'user',
+                'renderType' => 'participantsDurationOfEventType',
+            ]
+        ],
+        'duration_minutes' => [
+            'label' => 'LLL:EXT:participants/Resources/Private/Language/locallang_db.xlf:tx_participants_domain_model_event.durationMinutes',
+            'displayCond' => 'FIELD:duration_source:=:0',
+            'config' => [
+                'type' => 'number',
+                'default' => 180,
+                'range' => ['lower' => 0, 'upper' => 40320],
+                'valuePicker' => [
+                    'items' => [
+                        ['0:30 h', 30],
+                        ['1:00 h', 60],
+                        ['1:30 h', 90],
+                        ['2:00 h', 120],
+                        ['3:00 h', 180],
+                        ['4:00 h', 240],
+                        ['8:00 h', 480],
+                        ['1 d', 1440],
+                        ['7 d', 10080],
+                        ['14 d', 20160],
+                        ['28 d', 40320],
+                    ],
+                ],
             ]
         ],
 

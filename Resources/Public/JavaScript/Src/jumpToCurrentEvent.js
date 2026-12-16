@@ -1,7 +1,12 @@
-  let f = false
-  $(".upcomingDateBefore").each(function() {
-  	if( !f  ) {
-  		$(this).get(0).scrollIntoView({ behavior: 'smooth' });
-  		f = true
-  	}
-  })
+/**
+ *
+ * This file is part of the "Participants" Extension for TYPO3 CMS.
+ *
+ * For the full copyright and license information, please read the
+ * LICENSE.txt file that was distributed with this source code.
+ *
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
+ *
+ */
+
+document.querySelector('.upcomingDateBefore')?.scrollIntoView({ behavior: 'smooth' })

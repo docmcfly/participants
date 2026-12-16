@@ -6,12 +6,13 @@ use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
 
 /**
  *
- * This file is part of the "Participants" extension for TYPO3 CMS.
+ * This file is part of the "Participants" Extension for TYPO3 CMS.
  *
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2022 C. Gogolin 
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
+ *
  */
 class EventType extends AbstractEntity
 {
@@ -41,6 +42,16 @@ class EventType extends AbstractEntity
      * @var string|null
      */
     protected ?string $color = null;
+
+    /**
+     * usual duration of the events of this type in minutes
+     */
+    protected int $duration = 0;
+
+    /**
+     * last change of the record (also used for the time stamp of the iCal export)
+     */
+    protected int $tstamp = 0;
 
     /**
      * public
@@ -191,5 +202,23 @@ class EventType extends AbstractEntity
     public function setPublic($public): void
     {
         $this->public = $public;
+    }
+
+    /**
+     * Usual duration of the events of this type in minutes (0: not set yet).
+     */
+    public function getDuration(): int
+    {
+        return $this->duration;
+    }
+
+    public function setDuration(int $duration): void
+    {
+        $this->duration = $duration;
+    }
+
+    public function getTstamp(): int
+    {
+        return $this->tstamp;
     }
 }

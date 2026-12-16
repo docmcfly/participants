@@ -1,4 +1,15 @@
 @charset "UTF-8";
+/**
+ *
+ * This file is part of the "Participants" Extension for TYPO3 CMS.
+ *
+ * For the full copyright and license information, please read the
+ * LICENSE.txt file that was distributed with this source code.
+ *
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
+ *
+ */
+
 
 .tx_participants .lnkBtn,
 .tx_participants .lnkBtn:active,
@@ -129,4 +140,40 @@
 
 .error {
 	color: #d31f1f;
+}
+
+/* task force overview */
+.tx_participants .taskForceOverview .margin0 {
+	margin-left: 0;
+	margin-right: 0;
+}
+
+.tx_participants .taskForceOverview .fireFighter {
+	width: 15rem;
+	padding: .5rem 1rem .5rem 1rem;
+	margin-right: .5rem;
+	margin-bottom: .5rem;
+	vertical-align: middle;
+}
+
+.tx_participants .taskForceOverview .fireFighter * {
+	margin: auto;
+	text-align: center;
+}
+
+.tx_participants .taskForceOverview .fireFighter details {
+	margin: auto;
+	text-align: left;
+}
+
+.tx_participants .taskForceOverview .fireDepartmentGroup {
+	padding: .5rem 1rem .5rem 1rem;
+}
+
+.tx_participants .taskForceOverview .card-text:last-child {
+	margin-bottom: .5rem;
+}
+
+.tx_participants .taskForceOverview .specialForces {
+	background-color: var(--special-forces-color, var(--bs-card-bg, #fff)) !important;
 }

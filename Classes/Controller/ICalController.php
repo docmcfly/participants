@@ -18,12 +18,12 @@ use TYPO3\CMS\Extbase\Persistence\Generic\Typo3QuerySettings;
 
 /**
  *
- * This file is part of the "participants" Extension for TYPO3 CMS.
+ * This file is part of the "Participants" Extension for TYPO3 CMS.
  *
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 class ICalController extends AbstractController
@@ -31,10 +31,10 @@ class ICalController extends AbstractController
 
 
     public function __construct(
-        private MiscService $miscService,
-        private readonly FrontendUserService $frontendUserService,
-        private SiteFinder $siteFinder,
-        private Context $context,
+        MiscService $miscService,
+        FrontendUserService $frontendUserService,
+        SiteFinder $siteFinder,
+        Context $context,
         private readonly ICalService $icalService,
         private readonly EventRepository $eventRepository,
         private readonly CommitmentRepository $commitmentRepository,
@@ -94,6 +94,14 @@ class ICalController extends AbstractController
 
             /** @var Commitment $commitment */
             $commitment = $this->commitmentRepository->findByUid($commitmentUid);
+
+            // only the own commitments may be downloaded; the uid comes from the request
+            if (
+                $commitment?->getUser()?->getUid() !== $this->frontendUserService->getCurrentUserUid()
+                || $commitment->getEvent() === null
+            ) {
+                throw new PropagateResponseException($this->responseFactory->createResponse(404), 404);
+            }
 
             throw new PropagateResponseException($this->createIcalResponse(
                 $this->icalService->createICal($this->getDomain(), [$commitment->getEvent()])

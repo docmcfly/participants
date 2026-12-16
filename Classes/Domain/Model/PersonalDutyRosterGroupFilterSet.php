@@ -4,12 +4,14 @@ namespace Cylancer\Participants\Domain\Model;
 
 
 /**
+ *
  * This file is part of the "Participants" Extension for TYPO3 CMS.
  *
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
+ *
  */
 class PersonalDutyRosterGroupFilterSet
 {
@@ -31,7 +33,7 @@ class PersonalDutyRosterGroupFilterSet
      * @param FrontendUserGroup $commitment
      * @param bool $isVisible
      */
-    public function __construct(FrontendUserGroup $frontendUserGroup = null, bool $isVisible = null)
+    public function __construct(?FrontendUserGroup $frontendUserGroup = null, ?bool $isVisible = null)
     {
         $this->frontendUserGroup = $frontendUserGroup;
         $this->visible = $isVisible == null ? false : $isVisible;

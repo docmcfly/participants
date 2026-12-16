@@ -11,12 +11,13 @@ use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
 defined('TYPO3') || die('Access denied.');
 
 /**
+ *
  * This file is part of the "Participants" Extension for TYPO3 CMS.
  *
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 
@@ -130,19 +131,18 @@ ExtensionUtility::configurePlugin(
 );
 
 
-$GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['scheduler']['tasks'][\Cylancer\Participants\Task\PersonalDutyRosterPlanningTask::class] = [
-    'extension' => 'participants',
-    'title' => 'LLL:EXT:participants/Resources/Private/Language/locallang.xlf:task.personalDutyRosterPlanning.title',
-    'description' => 'LLL:EXT:participants/Resources/Private/Language/locallang.xlf:task.personalDutyRosterPlanning.description',
-    'additionalFields' => \Cylancer\Participants\Task\PersonalDutyRosterPlanningAdditionalFieldProvider::class
+// Backend: keeps the duration of the event types consistent (see EventTypeDurationHook)
+$GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass'][] = \Cylancer\Participants\Hooks\EventTypeDurationHook::class;
+
+// Backend: display field "duration of the event type" in the event form
+$GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['nodeRegistry'][1796330609] = [
+    'nodeName' => 'participantsDurationOfEventType',
+    'priority' => 40,
+    'class' => \Cylancer\Participants\Form\Element\DurationOfEventTypeElement::class,
 ];
 
-// E-Mail-Templates
-$GLOBALS['TYPO3_CONF_VARS']['MAIL']['templateRootPaths']['participants-UpdatePersonalDutyRosterPlanningMail'] = 'EXT:participants/Resources/Private/Templates/UpdatePersonalDutyRosterPlanningMail/';
-$GLOBALS['TYPO3_CONF_VARS']['MAIL']['layoutRootPaths']['participants-UpdatePersonalDutyRosterPlanningMail'] = 'EXT:participants/Resources/Private/Layouts/UpdatePersonalDutyRosterPlanningMail/';
-$GLOBALS['TYPO3_CONF_VARS']['MAIL']['partialRootPaths']['participants-UpdatePersonalDutyRosterPlanningMail'] = 'EXT:participants/Resources/Private/Partials/UpdatePersonalDutyRosterPlanningMail/';
-
-$GLOBALS['TYPO3_CONF_VARS']['MAIL']['templateRootPaths']['participants-TommorrowsEventsReminderMail'] = 'EXT:participants/Resources/Private/Templates/TommorrowsEventsReminderMail/';
-$GLOBALS['TYPO3_CONF_VARS']['MAIL']['layoutRootPaths']['participants-TommorrowsEventsReminderMail'] = 'EXT:participants/Resources/Private/Layouts/TommorrowsEventsReminderMail/';
-$GLOBALS['TYPO3_CONF_VARS']['MAIL']['partialRootPaths']['participants-TommorrowsEventsReminderMail'] = 'EXT:participants/Resources/Private/Partials/TommorrowsEventsReminderMail/';
-
+// E-Mail-Templates (keys must be numeric, see TemplatedEmailFactory)
+$GLOBALS['TYPO3_CONF_VARS']['MAIL']['templateRootPaths'][1796330607] = 'EXT:participants/Resources/Private/Templates/UpdatePersonalDutyRosterPlanningMail/';
+$GLOBALS['TYPO3_CONF_VARS']['MAIL']['layoutRootPaths'][1796330607] = 'EXT:participants/Resources/Private/Layouts/UpdatePersonalDutyRosterPlanningMail/';
+$GLOBALS['TYPO3_CONF_VARS']['MAIL']['templateRootPaths'][1796330608] = 'EXT:participants/Resources/Private/Templates/TommorrowsEventsReminderMail/';
+$GLOBALS['TYPO3_CONF_VARS']['MAIL']['layoutRootPaths'][1796330608] = 'EXT:participants/Resources/Private/Layouts/TommorrowsEventsReminderMail/';

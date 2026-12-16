@@ -7,7 +7,7 @@
 <f:section name="content"><f:translate key="LLL:EXT:participants/Resources/Private/Language/locallang.xlf:task.personalDutyRosterPlanning.reminderMail.salutation" arguments="{0:user.name}" />
 
 <f:translate key="LLL:EXT:participants/Resources/Private/Language/locallang.xlf:task.personalDutyRosterPlanning.reminderMail.teaser" />
-<f:for each="{events}" as="event"> * <f:format.date format="d.m.Y">{event.date}</f:format.date><f:if condition="!{event.fullDay}"> <f:format.date format="H:i">{event.time}</f:format.date></f:if> :: {event.eventType.title}<f:if condition="{commitment.event.description}"> (<f:format.crop maxCharacters="30" append="..." ><f:format.stripTags>{commitment.event.description}</f:format.stripTags></f:format.crop>)</f:if>
+<f:for each="{events}" as="event"> * <f:format.date format="d.m.Y">{event.date}</f:format.date><f:if condition="!{event.fullDay}"> <f:format.date format="H:i">{event.time}</f:format.date></f:if> :: {event.eventType.title}<f:if condition="{event.description}"> (<f:format.crop maxCharacters="30" append="..." ><f:format.stripTags>{event.description}</f:format.stripTags></f:format.crop>)</f:if>
 </f:for>
 
 <f:translate key="LLL:EXT:participants/Resources/Private/Language/locallang.xlf:task.personalDutyRosterPlanning.reminderMail.personalDutyRosterPage" />

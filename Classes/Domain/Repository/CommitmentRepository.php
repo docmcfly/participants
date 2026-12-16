@@ -15,12 +15,14 @@ use Cylancer\Participants\Domain\Model\FrontendUserGroup;
 use TYPO3\CMS\Extbase\Persistence\Repository;
 
 /**
+ *
  * This file is part of the "Participants" Extension for TYPO3 CMS.
  *
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
+ *
  */
 class CommitmentRepository extends Repository
 {
@@ -230,7 +232,7 @@ class CommitmentRepository extends Repository
      * @param int $eventUid
      * @return array
      */
-    public function getEventCommitmentCounts(int $planningStorageUid, int $eventUid = null): array
+    public function getEventCommitmentCounts(int $planningStorageUid, ?int $eventUid = null): array
     {
         $qb = $this->getQueryBuilder('tx_participants_domain_model_commitment');
         $planningStorageUidTerm = $qb->expr()->eq('tx_participants_domain_model_commitment.pid', $planningStorageUid);
@@ -267,7 +269,7 @@ class CommitmentRepository extends Repository
      * @param int $eventUid
      * @return array
      */
-    public function getEventCommitments(int $presentState, int $pidList, int $eventUid = null, ?bool $userIsScheduled = true): array
+    public function getEventCommitments(int $presentState, int $pidList, ?int $eventUid = null, ?bool $userIsScheduled = true): array
     {
         $qb = $this->getQueryBuilder('tx_participants_domain_model_commitment');
 
@@ -279,7 +281,7 @@ class CommitmentRepository extends Repository
         $undecided = $qb->expr()->eq('tx_participants_domain_model_commitment.present', $qb->createNamedParameter($presentState));
 
         // debug($pagesTerm);
-        $qb->select('tx_participants_domain_model_commitment.event', 'fe_users.uid', 'fe_users.first_name', 'fe_users.last_name', 'fe_users.currently_off_duty')
+        $qb->select('tx_participants_domain_model_commitment.event', 'fe_users.uid', 'fe_users.first_name', 'fe_users.last_name', 'fe_users.currently_off_duty', 'fe_users.currently_off_duty_until')
             ->join('tx_participants_domain_model_commitment', 'fe_users', 'fe_users', $qb->expr()
                 ->and($qb->expr()
                     ->eq('tx_participants_domain_model_commitment.user', $qb->quoteIdentifier('fe_users.uid')), $qb->expr()
@@ -299,7 +301,9 @@ class CommitmentRepository extends Repository
             $users[$row['uid']] = [
                 'last_name' => $row['last_name'],
                 'first_name' => $row['first_name'],
-                'currently_off_duty' => $row['currently_off_duty']
+                'currently_off_duty' => (int)($row['currently_off_duty']
+                    && (empty($row['currently_off_duty_until']) || $row['currently_off_duty_until'] === '0000-00-00'
+                        || $row['currently_off_duty_until'] >= date('Y-m-d')))
             ];
         }
         //   $users['sql'] = $sql;

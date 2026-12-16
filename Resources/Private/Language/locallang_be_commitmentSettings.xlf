@@ -1,22 +1,20 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<xliff version="1.0">
-	<file source-language="en" datatype="plaintext" original="messages" date="2020-03-18T15:36:48Z" product-name="participants">
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+	<file source-language="en" datatype="plaintext" original="EXT:participants/Resources/Private/Language/locallang_be_commitmentSettings.xlf" product-name="participants">
 		<header/>
 		<body>
 			<trans-unit id="plugin.name">
 				<source>Setting for the commitment settings</source>
 			</trans-unit>
 			<trans-unit id="plugin.description">
-				<source>WWith this plugin, settings regarding the individual duty roster can be made.</source>
+				<source>With this plugin, settings regarding the individual duty roster can be made.</source>
 			</trans-unit>
-			
 			<trans-unit id="flexforms_general.title">
 				<source>Settings</source>
 			</trans-unit>
 			<trans-unit id="flexforms_general.settings.automaticApplyCommitments">
 				<source>Enable function automatic apply commitments</source>
 			</trans-unit>
-			 
 		</body>
 	</file>
 </xliff>

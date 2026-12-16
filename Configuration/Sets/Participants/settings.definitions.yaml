@@ -1,0 +1,16 @@
+categories:
+  participants: ~
+
+settings:
+  participants.view.templateRootPath:
+    default: ''
+    type: string
+    category: participants
+  participants.view.partialRootPath:
+    default: ''
+    type: string
+    category: participants
+  participants.view.layoutRootPath:
+    default: ''
+    type: string
+    category: participants

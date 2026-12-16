@@ -18,7 +18,7 @@ use Cylancer\Participants\Domain\Repository\EventRepository;
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 class DutyRosterController extends AbstractController
@@ -28,14 +28,12 @@ class DutyRosterController extends AbstractController
 
     private const LIST_TYPE = 'participants_dutyroster';
 
-    private const DATE_PATTERN = '/^\d{4}-(((0[13578]|1[02])-(([012]\d)|3[01]))|((0[469]|11)-(([012]\d)|30))|02-[012]\d)$/m';
-
 
     public function __construct(
-        private MiscService $miscService,
-        private FrontendUserService $frontendUserService,
-        private SiteFinder $siteFinder,
-        private Context $context,
+        MiscService $miscService,
+        FrontendUserService $frontendUserService,
+        SiteFinder $siteFinder,
+        Context $context,
         private readonly EventRepository $eventRepository,
         private readonly EventService $eventService,
         private readonly ICalService $icalService,
@@ -128,7 +126,7 @@ class DutyRosterController extends AbstractController
                 $this->view->assign('ceUid', $ceUid);
                 $this->view->assign('withAppointmentSymbol', $flexformSettings['calendarAppointmentSymbol'] ?? '🕗');
                 $this->view->assign('withAppointmentColor', $flexformSettings['calendarWithAppointmentColor'] ?? '#ff98b4ff');
-                $this->view->assign('displayAppointmentCounter', $flexformSettings['calendarDisplayAppointmentCounter'] ?? true);
+                $this->view->assign('displayAppointmentCounter', $flexformSettings['calendardisplayAppointmentCounter'] ?? true);
 
                 $mode = $this->settings['calendarInitialMode'] ?? 'startTodayMonthRelative';
                 if (\str_starts_with($mode, 'startFixDate')) {
@@ -136,10 +134,8 @@ class DutyRosterController extends AbstractController
                     if ($currentDay === '0') {
                         $currentDay = date('Y-m-d');
                     }
-                    $this->view->assign('monthSelectorsReferenceFunction', 'function (c) {  return c.properties.currentDay  }');
                 } else {
                     $currentDay = date('Y-m-d');
-                    $this->view->assign('monthSelectorsReferenceFunction', 'function(calendar) { calendar.today }');
                 }
                 $this->view->assign('currentDay', $currentDay);
 

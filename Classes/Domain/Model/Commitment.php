@@ -3,10 +3,13 @@ namespace Cylancer\Participants\Domain\Model;
 use Cylancer\Participants\Domain\PresentState;
 
 /**
- * This file is part of the 'Participants' Extension for TYPO3 CMS.
+ *
+ * This file is part of the "Participants" Extension for TYPO3 CMS.
  *
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
+ *
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  * ( c ) 2022 C. Gogolin <service@cylancer.net>
  */

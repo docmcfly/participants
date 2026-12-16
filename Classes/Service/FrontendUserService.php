@@ -1,7 +1,6 @@
 <?php
 namespace Cylancer\Participants\Service;
 
-use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\SingletonInterface;
 use TYPO3\CMS\Core\Context\Context;
@@ -10,12 +9,13 @@ use Cylancer\Participants\Domain\Model\FrontendUserGroup;
 use Cylancer\Participants\Domain\Repository\FrontendUserRepository;
 
 /**
+ *
  * This file is part of the "Participants" Extension for TYPO3 CMS.
  *
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 class FrontendUserService implements SingletonInterface
@@ -23,7 +23,8 @@ class FrontendUserService implements SingletonInterface
 
     public function __construct(
         private readonly FrontendUserRepository $frontendUserRepository,
-        private readonly ConnectionPool $connectionPool
+        private readonly ConnectionPool $connectionPool,
+        private readonly Context $context
     ) {
     }
 
@@ -32,26 +33,25 @@ class FrontendUserService implements SingletonInterface
         return $object->getUid();
     }
 
-    public function getCurrentUser(): FrontendUser|false
+    public function getCurrentUser(): ?FrontendUser
     {
         if (!$this->isLogged()) {
-            return false;
+            return null;
         }
         return $this->frontendUserRepository->findByUid($this->getCurrentUserUid());
     }
 
-    public function getCurrentUserUid(): int
+    public function getCurrentUserUid(): ?int
     {
         if (!$this->isLogged()) {
-            return false;
+            return null;
         }
-        $context = GeneralUtility::makeInstance(Context::class);
-        return $context->getPropertyFromAspect('frontend.user', 'id');
+        return (int)$this->context->getPropertyFromAspect('frontend.user', 'id');
     }
 
     public function isLogged(): bool
     {
-        $context = GeneralUtility::makeInstance(Context::class);
+        $context = $this->context;
         $isPreview = ($context->hasAspect('frontend.preview') && $context->getPropertyFromAspect('frontend.preview', 'isPreview'));
         if ($isPreview) {
             return $this->frontendUserRepository->findByUid($context->getPropertyFromAspect('frontend.user', 'id')) !== null;
@@ -75,6 +75,20 @@ class FrontendUserService implements SingletonInterface
             }
             return false;
         }
+    }
+
+    /**
+     * Is the logged in user a member of the group, directly or via the subgroups of their groups?
+     */
+    public function isCurrentUserMemberOf(mixed $groupUid): bool
+    {
+        foreach ($this->getCurrentUser()?->getUsergroup() ?? [] as $userGroup) {
+            $loopProtect = [];
+            if ($this->contains($userGroup, $groupUid, $loopProtect)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public function getUserSubGroups(FrontendUser $frontendUser): array

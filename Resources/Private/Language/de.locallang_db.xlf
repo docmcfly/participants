@@ -1,232 +1,280 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<xliff version="1.0">
-	<file source-language="en" datatype="plaintext" original="messages" date="2020-03-18T15:36:48Z" product-name="participants">
-		<header />
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+	<file target-language="de" source-language="en" datatype="plaintext" original="EXT:participants/Resources/Private/Language/locallang_db.xlf" product-name="participants">
+		<header/>
 		<body>
-
-			<!--  COMMITMENT -->
-
 			<trans-unit id="tx_participants_domain_model_commitment">
 				<source>Commitment</source>
-				<target state="tanslated">Rückmeldung</target>
+				<target state="translated">Rückmeldung</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_commitment.present">
 				<source>Present</source>
-				<target state="tanslated">Anwesend</target>
+				<target state="translated">Anwesend</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_commitment.present.option.unknown">
 				<source>Unknown</source>
-				<target state="tanslated">Unbestimmt (Noch nicht festgelegt)</target>
+				<target state="translated">Unbestimmt (Noch nicht festgelegt)</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_commitment.present.option.notPresent">
 				<source>Not present</source>
-				<target state="tanslated">Nicht anwesend</target>
+				<target state="translated">Nicht anwesend</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_commitment.present.option.present">
 				<source>Present</source>
-				<target state="tanslated">Anwesend</target>
+				<target state="translated">Anwesend</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_commitment.present_default">
 				<source>Present Default</source>
-				<target state="tanslated">Anwesend (geplant)</target>
+				<target state="translated">Anwesend (geplant)</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_commitment.user">
 				<source>User</source>
-				<target state="tanslated">Benutzer</target>
+				<target state="translated">Benutzer</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_feUsers">
 				<source>User</source>
-				<target state="tanslated">Benutzer</target>
+				<target state="translated">Benutzer</target>
 			</trans-unit>
-
-
-			<!-- FE USER  -->
-
 			<trans-unit id="tx_participants_domain_model_feUsers.tab_settings">
 				<source>Participation (duty roster)</source>
-				<target state="tanslated">Teilnahme (Dienstplan)</target>
+				<target state="translated">Teilnahme (Dienstplan)</target>
 			</trans-unit>
-
 			<trans-unit id="tx_participants_domain_model_feUsers.hidden_personal_duty_roster_groups">
 				<source>Hidden personal duty roster groups</source>
-				<target state="tanslated">Versteckte Nutzergruppen (im Individuellen Dienstplan)</target>
+				<target state="translated">Versteckte Nutzergruppen (im Individuellen Dienstplan)</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_feUsers.apply_planning_data">
 				<source>Apply the planning data in your own events list if an event is added.</source>
-				<target>Wenn ein neuer Termin zum persönlichen Dienstplan hinzugefügt wird, wird automatisch die Plannungseinstellung für die persönliche Zusage übernommen.</target>
+				<target state="translated">Wenn ein neuer Termin zum persönlichen Dienstplan hinzugefügt wird, wird automatisch die Planungseinstellung für die persönliche Zusage übernommen.</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_feUsers.info_mail_when_personal_duty_roster_changed">
-				<source>Sends an email if the own events is changed.</source>
-				<target>Sendet eine Benachtigungs-E-Mail, wenn der persönliche Dienstplan verändert wurde.</target>
+				<source>Sends an email if the own event is changed.</source>
+				<target state="translated">Sendet eine Benachrichtigungs-E-Mail, wenn der persönliche Dienstplan verändert wurde.</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_feUsers.personal_duty_event_reminder">
 				<source>Reminder email when an event is coming up.</source>
-				<target>Sendet eine Erinnerungsmail, wenn ein Event demnächst ansteht.</target>
+				<target state="translated">Sendet eine Erinnerungsmail, wenn ein Event demnächst ansteht.</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_feUsers.show_only_scheduled_events">
 				<source>Show only scheduled events</source>
-				<target>Zeige nur eingeplante Termine</target>
+				<target state="translated">Zeige nur eingeplante Termine</target>
 			</trans-unit>
-
-			<!-- TIME_OUT -->
-
 			<trans-unit id="tx_participants_domain_model_time_out.from">
 				<source>From</source>
-				<target state="tanslated">Von</target>
+				<target state="translated">Von</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_time_out.until">
 				<source>Until</source>
-				<target state="tanslated">Bis</target>
+				<target state="translated">Bis</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_time_out.reason">
 				<source>Reason</source>
-				<target state="tanslated">Grund</target>
+				<target state="translated">Grund</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_time_out.user">
 				<source>User</source>
-				<target state="tanslated">Benutzer</target>
+				<target state="translated">Benutzer</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_time_out.title">
 				<source>Time out</source>
-				<target state="tanslated">Auszeit</target>
+				<target state="translated">Auszeit</target>
 			</trans-unit>
-			<trans-unit id="tx_participants_domain_model_time_out.description">
-				<source>Contains all entries from a user time offes.</source>
-				<target state="tanslated">Enthält alle Nutzer_Auszeiten. </target>
-			</trans-unit>
-
-
-			<!--  EVENT_TYPE -->
-
 			<trans-unit id="tx_participants_domain_model_event_type.title">
 				<source>Event type</source>
-				<target state="tanslated">Veranstaltungsart</target>
+				<target state="translated">Veranstaltungsart</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_event_type.description">
 				<source>Description</source>
-				<target state="tanslated">Beschreibung</target>
+				<target state="translated">Beschreibung</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_event_type.color">
 				<source>Color</source>
-				<target state="tanslated">Farbe</target>
+				<target state="translated">Farbe</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_event_type.public">
 				<source>Public</source>
-				<target state="tanslated">Öffentlich</target>
+				<target state="translated">Öffentlich</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_event_type.usergroups">
 				<source>Website user group</source>
-				<target state="tanslated">Website - Benutzergruppe</target>
+				<target state="translated">Website - Benutzergruppe</target>
 			</trans-unit>
-
-
-			<!--  EVENT -->
-
 			<trans-unit id="tx_participants_domain_model_event.title">
 				<source>Event</source>
-				<target state="tanslated">Veranstaltung</target>
+				<target state="translated">Veranstaltung</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_event.eventType">
 				<source>Event type</source>
-				<target state="tanslated">Veranstaltungsart</target>
+				<target state="translated">Veranstaltungsart</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_event.description">
 				<source>Description</source>
-				<target state="tanslated">Beschreibung</target>
+				<target state="translated">Beschreibung</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_event.publicDescription">
 				<source>Public description</source>
-				<target state="tanslated">Öffentliche Beschreibung</target>
+				<target state="translated">Öffentliche Beschreibung</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_event.showPublicDescription">
 				<source>Show the public description</source>
-				<target state="tanslated">Zeige die "Öffentliche Beschreibung" im Öffentlichen Teil der Website</target>
+				<target state="translated">Zeige die "Öffentliche Beschreibung" im Öffentlichen Teil der Website</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_event.canceled">
 				<source>Canceled</source>
-				<target state="tanslated">Abgesagt</target>
+				<target state="translated">Abgesagt</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_event.public">
 				<source>Public</source>
-				<target state="tanslated">Öffentlich</target>
+				<target state="translated">Öffentlich</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_event.public.option.public">
 				<source>Public</source>
-				<target state="tanslated">Öffentlich</target>
+				<target state="translated">Öffentlich</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_event.public.option.internal">
 				<source>Internal</source>
-				<target state="tanslated">Intern</target>
+				<target state="translated">Intern</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_event.public.option.inherited">
 				<source>Like the event type...</source>
-				<target state="tanslated">Wie die Veranstaltungsart...</target>
+				<target state="translated">Wie die Veranstaltungsart...</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_event.usergroups">
 				<source>Additional website user groups</source>
-				<target state="tanslated">Weitere Website-Benutzergruppen (zzgl. der Gruppen aus der Veranstaltungsart)</target>
+				<target state="translated">Weitere Website-Benutzergruppen (zzgl. der Gruppen aus der Veranstaltungsart)</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_event.showPublicUsergroups">
 				<source>Show the alternative website user groups in the public view</source>
-				<target state="tanslated">Zeige die alterniven Website-Benutzergruppen in der öffentlichen Anzeige</target>
+				<target state="translated">Zeige die alternativen Website-Benutzergruppen in der öffentlichen Anzeige</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_event.publicUsergroups">
 				<source>Website user groups (alternative for the public view)</source>
-				<target state="tanslated">Website - Benutzergruppen (Alternative für die öffentliche Anzeige)</target>
+				<target state="translated">Website - Benutzergruppen (Alternative für die öffentliche Anzeige)</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_event.externalPlanningLink">
 				<source>Link to an external event planning</source>
-				<target state="tanslated">Link zu einer externen Veranstaltungsplanung</target>
+				<target state="translated">Link zu einer externen Veranstaltungsplanung</target>
 			</trans-unit>
-
 			<trans-unit id="tx_participants_domain_model_event.date">
 				<source>Date</source>
-				<target state="tanslated">Datum</target>
+				<target state="translated">Datum</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_event.fullDay">
 				<source>Full day</source>
-				<target state="tanslated">Ganztägig</target>
+				<target state="translated">Ganztägig</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_event.openEnd">
 				<source>Open end event</source>
-				<target state="tanslated">Offenes Ende</target>
+				<target state="translated">Offenes Ende</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_event.openEnd.description">
 				<source>This switch is primarily for visualizing the event. The duration is also taken into account for events without an end. This includes, for example, iCal export or the interface for checking scheduling conflicts.</source>
-				<target state="tanslated">Dieser Schalter ist vorrangig für die Visualisierung der Veranstaltung. Die Dauer wird auch bei Veranstaltungen ohne Ende berücksichtigt. Dazu zählt bspw. iCal-Export oder die Schnittstelle zur Überprüfungen von Terminkonflikten.</target>
+				<target state="translated">Dieser Schalter ist vorrangig für die Visualisierung der Veranstaltung. Die Dauer wird auch bei Veranstaltungen ohne Ende berücksichtigt. Dazu zählt bspw. iCal-Export oder die Schnittstelle zur Überprüfungen von Terminkonflikten.</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_event.time">
 				<source>Time</source>
-				<target state="tanslated">Uhrzeit</target>
+				<target state="translated">Uhrzeit</target>
 			</trans-unit>
-			<trans-unit id="tx_participants_domain_model_event.duration">
-				<source>Duration in hours</source>
-				<target state="tanslated">Dauer in Stunden</target>
+			<trans-unit id="tx_participants_domain_model_event.durationSource">
+				<source>Duration</source>
+				<target state="translated">Dauer</target>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event.durationSource.option.own">
+				<source>Own duration</source>
+				<target state="translated">Eigene Dauer</target>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event.durationSource.option.inherited">
+				<source>Like the event type...</source>
+				<target state="translated">Wie die Veranstaltungsart...</target>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event.durationMinutes">
+				<source>Duration in minutes</source>
+				<target state="translated">Dauer in Minuten</target>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event.durationInfo">
+				<source>Duration of the event type</source>
+				<target state="translated">Dauer der Veranstaltungsart</target>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event.durationInfo.noType">
+				<source>Select an event type first.</source>
+				<target state="translated">Wähle zuerst eine Veranstaltungsart.</target>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event.durationInfo.notSet">
+				<source>The event type has no duration yet. The own duration of the event counts (%s).</source>
+				<target state="translated">Die Veranstaltungsart hat noch keine Dauer. Es gilt die eigene Dauer des Termins (%s).</target>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event_type.duration">
+				<source>Usual duration in minutes</source>
+				<target state="translated">Übliche Dauer in Minuten</target>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event_type.duration.description">
+				<source>Events of this type take over this duration unless they have their own. It can be set when the event type is created and as long as no event uses it. Afterwards it is changed in the tab "Adjust events" (permission required).</source>
+				<target state="translated">Termine dieser Art übernehmen diese Dauer, sofern sie keine eigene haben. Sie kann beim Anlegen und solange kein Termin die Art nutzt gesetzt werden. Danach wird sie im Reiter "Termine anpassen" geändert (Berechtigung nötig).</target>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event_type.tabAdjustEvents">
+				<source>Adjust events</source>
+				<target state="translated">Termine anpassen</target>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event_type.transformDuration">
+				<source>New duration in minutes</source>
+				<target state="translated">Neue Dauer in Minuten</target>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event_type.transformDuration.description">
+				<source>Changes the usual duration of this event type. Events which inherit it take over the new duration, past events too, unless you hold them below. Leave empty to change nothing. Saving can take longer.</source>
+				<target state="translated">Ändert die übliche Dauer dieser Veranstaltungsart. Termine, die sie erben, übernehmen die neue Dauer, auch vergangene, sofern du sie unten nicht festhältst. Leer lassen, um nichts zu ändern. Das Speichern kann länger dauern.</target>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event_type.transformHold">
+				<source>Hold the events that inherit the duration at the old duration</source>
+				<target state="translated">Erbende Termine bei der alten Dauer festhalten</target>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event_type.transformHold.description">
+				<source>The events keep the old duration as their own duration and no longer follow the event type.</source>
+				<target state="translated">Die Termine behalten die alte Dauer als eigene Dauer und folgen der Veranstaltungsart nicht mehr.</target>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event_type.transformHoldUntil">
+				<source>Only events before</source>
+				<target state="translated">Nur Termine vor dem</target>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event_type.transformHoldUntil.description">
+				<source>Only events before this date are held. Empty: all events that inherit the duration.</source>
+				<target state="translated">Nur Termine vor diesem Datum werden festgehalten. Leer: alle Termine, die die Dauer erben.</target>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event_type.transformInherit">
+				<source>Set existing events with the new duration to inherit</source>
+				<target state="translated">Bestehende Termine mit der neuen Dauer auf erben stellen</target>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event_type.transformInherit.description">
+				<source>Events with an own duration equal to the new duration follow the event type from now on. Their duration does not change.</source>
+				<target state="translated">Termine mit einer eigenen Dauer, die der neuen Dauer entspricht, folgen künftig der Veranstaltungsart. Ihre Dauer ändert sich dabei nicht.</target>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event_type.action.result">
+				<source>Duration changed from %1$s to %2$s: %3$d events held at the old duration, %4$d events set to inherit.</source>
+				<target state="translated">Dauer von %1$s auf %2$s geändert: %3$d Termine bei der alten Dauer festgehalten, %4$d Termine auf erben gestellt.</target>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_event_type.action.noDuration">
+				<source>No (valid) new duration or date given: nothing was changed.</source>
+				<target state="translated">Keine (gültige) neue Dauer oder kein lesbares Datum angegeben: Es wurde nichts geändert.</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_event.tabGroupSettings">
 				<source>User group settings</source>
-				<target state="tanslated">Gruppeneinstellungen</target>
+				<target state="translated">Gruppeneinstellungen</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_event.tabDescription">
 				<source>Description</source>
-				<target state="tanslated">Beschreibung</target>
-			</trans-unit>
-			<trans-unit id="tx_participants_domain_model_event.tabMiscellaneous">
-				<source>Miscellaneous</source>
-				<target state="tanslated">Sonstiges</target>
-			</trans-unit>
-
-			<!--  FE_GROUPS -->
-			<trans-unit id="tx_participants_domain_model_feGroups.tab_settings">
-				<source>Participation (duty roster)</source>
-				<target state="tanslated">Teilnahme (Dienstplan)</target>
+				<target state="translated">Beschreibung</target>
 			</trans-unit>
 			<trans-unit id="tx_participants_domain_model_feGroups.acronym">
 				<source>Acronym</source>
-				<target state="tanslated">Akronym</target>
+				<target state="translated">Akronym</target>
 			</trans-unit>
-
-
+			<trans-unit id="tx_participants_domain_model_feGroups.tab_settings">
+				<source>Participation (duty roster)</source>
+				<target state="translated">Teilnahme (Dienstplan)</target>
+			</trans-unit>
+			<trans-unit id="tx_participants_domain_model_commitment.event">
+				<source>Event</source>
+				<target state="translated">Veranstaltung</target>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

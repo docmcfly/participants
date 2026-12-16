@@ -2,12 +2,13 @@
 use Cylancer\Participants\Domain\PresentState;
 
 /**
+ *
  * This file is part of the "Participants" Extension for TYPO3 CMS.
  *
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 
@@ -17,14 +18,9 @@ return [
         'label' => 'present',
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
-        'versioningWS' => true,
         'languageField' => 'sys_language_uid',
         'transOrigPointerField' => 'l10n_parent',
         'transOrigDiffSourceField' => 'l10n_diffsource',
-        'enablecolumns' => [
-            'present' => 'present',
-        ],
-        'searchFields' => '',
         'iconfile' => 'EXT:participants/Resources/Public/Icons/tx_participants_domain_model_commitment.gif'
     ],
     'types' => [
@@ -71,7 +67,6 @@ return [
             'config' => [
                 'readOnly' => true,
                 'type' => 'select',
-                'dbType' => 'event',
                 'renderType' => 'selectSingle',
                 'foreign_table' => 'tx_participants_domain_model_event',
                 'minitems' => 0,
